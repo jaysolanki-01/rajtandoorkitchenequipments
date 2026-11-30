@@ -118,20 +118,18 @@ function HeroTitle() {
   );
 }
 
-/* ── Founder initials avatar ────────────────────────────────────────────── */
+/* ── Founder photo avatar ────────────────────────────────────────────────── */
 function FounderAvatar() {
   return (
-    <div className="ab-founder__avatar" aria-hidden="true">
-      <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" className="ab-founder__avatar-svg">
-        <circle cx="60" cy="60" r="60" fill="url(#founderGrad)" />
-        <text x="50%" y="54%" dominantBaseline="middle" textAnchor="middle" fill="rgba(255,255,255,0.95)" fontSize="40" fontWeight="800" fontFamily="system-ui, sans-serif" letterSpacing="-2">ZM</text>
-        <defs>
-          <radialGradient id="founderGrad" cx="38%" cy="35%" r="75%">
-            <stop offset="0%" stopColor="#c3a268" stopOpacity="0.9" />
-            <stop offset="100%" stopColor="#6b4c1e" />
-          </radialGradient>
-        </defs>
-      </svg>
+    <div className="ab-founder__avatar">
+      <img
+        src="/images/zuber-mansuri-founder.png"
+        alt="Zuber Mansuri, Founder of Raj Tandoor & Kitchen Equipment"
+        className="ab-founder__avatar-img"
+        width={220}
+        height={280}
+        loading="lazy"
+      />
     </div>
   );
 }
