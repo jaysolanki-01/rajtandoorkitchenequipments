@@ -7070,8 +7070,8 @@ body.is-checkout .sf { display: none !important; }
 .cat-card__name { font-size: 1.45rem; font-weight: 800; letter-spacing: -0.025em; }
 
 /* ── Featured / Best-sellers ── */
-.featured-section { padding: clamp(5rem, 10vw, 10rem) 0; }
-.best-sellers-section { background: var(--rt-bg); }
+.featured-section { padding: clamp(3rem, 5vw, 5rem) 0; }
+.best-sellers-section { background: var(--rt-bg); padding-top: clamp(2.5rem, 4vw, 4rem); padding-bottom: clamp(3rem, 5vw, 5rem); }
 
 /* ── Business Type Section ── */
 .biz-section { background: var(--rt-bg2); }
