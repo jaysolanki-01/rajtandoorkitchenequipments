@@ -1,23 +1,27 @@
 import { Suspense } from 'react';
-import Link from 'next/link';
+import { BlogPostPage } from '../../../src/views/BlogPostPage';
+import { getPostBySlug, BLOG_POSTS } from '../../../src/config/blogContent';
+import type { Metadata } from 'next';
 
-export default function BlogPostPage() {
+export async function generateStaticParams() {
+  return BLOG_POSTS.map(p => ({ slug: p.slug }));
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params;
+  const post = getPostBySlug(slug);
+  if (!post) return { title: 'Article Not Found | Raj Tandoor Blog' };
+  return {
+    title: `${post.title} | Raj Tandoor Blog`,
+    description: post.excerpt,
+  };
+}
+
+export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
   return (
     <Suspense>
-      <main id="main" tabIndex={-1} className="page-main">
-        <nav className="breadcrumb container" aria-label="Breadcrumb">
-          <ol role="list">
-            <li><Link href="/">Home</Link></li>
-            <li><Link href="/blog">Blog</Link></li>
-            <li aria-current="page">Article</li>
-          </ol>
-        </nav>
-        <div className="container" style={{ maxWidth: 740, paddingTop: '2rem', paddingBottom: '4rem' }}>
-          <p style={{ fontSize: '1rem', color: 'var(--rt-text2)', lineHeight: 1.75 }}>
-            Full article coming soon. <Link href="/blog" style={{ color: 'var(--rt-gold)', fontWeight: 600 }}>← Back to Blog</Link>
-          </p>
-        </div>
-      </main>
+      <BlogPostPage slug={slug} />
     </Suspense>
   );
 }
