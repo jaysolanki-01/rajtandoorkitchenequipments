@@ -13,7 +13,13 @@ import { ContactSection } from '../components/home/ContactSection';
 import { MapSection } from '../components/home/MapSection';
 import { CustomersSection } from '../components/home/CustomersSection';
 import { TestimonialsSection } from '../components/home/TestimonialsSection';
-import { HeroSection } from '../components/home/HeroSection';
+import dynamic from 'next/dynamic';
+const TandoorHero = dynamic(
+  () => import('../components/TandoorHero').then(m => ({ default: m.TandoorHero })),
+  { ssr: false }
+);
+import { useReducedMotion } from '../hooks/useEnvironment';
+import { StoryStatic } from '../components/PageSections';
 
 // JSON-LD structured data for the homepage
 const orgLD = {
@@ -36,6 +42,8 @@ const websiteLD = {
 };
 
 export function HomePage() {
+  const reduced = useReducedMotion();
+
   return (
     <>
       {/* React 19 native document head */}
@@ -50,7 +58,7 @@ export function HomePage() {
       <script type="application/ld+json">{JSON.stringify(websiteLD)}</script>
 
       <main id="main" tabIndex={-1}>
-        <div id="raj-s0"><HeroSection /></div>
+        <div id="raj-s0"><TandoorHero />{reduced && <StoryStatic />}</div>
         <div id="raj-s2c"><CustomersSection /></div>
         <div id="raj-s2b"><CategoryShowcase /></div>
         <div id="raj-s3"><FeaturedProducts /></div>
