@@ -1,4 +1,5 @@
 'use client';
+import { useState } from 'react';
 import Link from 'next/link';
 import { seo, brand, contact } from '../config/site';
 
@@ -32,6 +33,8 @@ const FAQS = [
 ];
 
 export function CommercialKitchenManufacturerPage() {
+  const [openFaq, setOpenFaq] = useState<number | null>(null);
+  const toggleFaq = (i: number) => setOpenFaq(v => v === i ? null : i);
   const PAGE_URL = `${seo.siteUrl}/commercial-kitchen-equipment-manufacturer-ahmedabad`;
   const TITLE = 'Commercial Kitchen Equipment Manufacturer in Ahmedabad | Raj Tandoor';
   const DESC = 'Raj Tandoor & Kitchen Equipment — Ahmedabad-based manufacturer of commercial kitchen equipment. Tandoors, cooking ranges, stainless steel fabrication, ventilation, refrigeration and more. 500+ kitchens equipped across India.';
@@ -257,14 +260,34 @@ export function CommercialKitchenManufacturerPage() {
                 })),
               })}}
             />
-            <dl className="ckm-faq__list">
-              {FAQS.map(f => (
-                <div key={f.q} className="ckm-faq__item">
-                  <dt className="ckm-faq__q">{f.q}</dt>
-                  <dd className="ckm-faq__a">{f.a}</dd>
+            <div className="ckm-faq__list">
+              {FAQS.map((f, i) => (
+                <div key={f.q} className={`ckm-faq__item${openFaq === i ? ' ckm-faq__item--open' : ''}`}>
+                  <h3 className="ckm-faq__q-wrap">
+                    <button
+                      type="button"
+                      className="ckm-faq__btn"
+                      aria-expanded={openFaq === i}
+                      aria-controls={`ckm-faq-panel-${i}`}
+                      onClick={() => toggleFaq(i)}
+                    >
+                      <span>{f.q}</span>
+                      <svg className="ckm-faq__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" width="18" height="18" aria-hidden="true">
+                        <polyline points={openFaq === i ? '18 15 12 9 6 15' : '6 9 12 15 18 9'} />
+                      </svg>
+                    </button>
+                  </h3>
+                  <div
+                    id={`ckm-faq-panel-${i}`}
+                    role="region"
+                    className="ckm-faq__panel"
+                    hidden={openFaq !== i}
+                  >
+                    <p className="ckm-faq__a">{f.a}</p>
+                  </div>
                 </div>
               ))}
-            </dl>
+            </div>
           </div>
         </section>
 
@@ -383,16 +406,24 @@ export function CommercialKitchenManufacturerPage() {
 .ckm-cta-band__sub { font-size: 0.95rem; color: rgba(255,255,255,0.5); line-height: 1.65; margin: 0; }
 .ckm-cta-band__actions { display: flex; gap: 0.875rem; flex-wrap: wrap; }
 
-/* FAQ */
+/* FAQ accordion */
 .ckm-faq { padding: clamp(4rem,7vw,7rem) 0; background: var(--rt-bg2); }
 .ckm-faq .ckm-h2 { color: var(--rt-charcoal); }
 .ckm-faq__inner { max-width: 820px; margin: 0 auto; }
-.ckm-faq__list { display: flex; flex-direction: column; gap: 0; margin: 0; }
-.ckm-faq__item {
-  border-bottom: 1px solid var(--rt-border); padding: 1.5rem 0;
+.ckm-faq__list { display: flex; flex-direction: column; }
+.ckm-faq__item { border-bottom: 1px solid var(--rt-border); }
+.ckm-faq__item:first-child { border-top: 1px solid var(--rt-border); }
+.ckm-faq__q-wrap { margin: 0; }
+.ckm-faq__btn {
+  width: 100%; display: flex; align-items: center; justify-content: space-between;
+  gap: 1rem; padding: 1.25rem 0; background: none; border: none; cursor: pointer;
+  text-align: left; font-size: 1rem; font-weight: 700; color: var(--rt-charcoal);
+  line-height: 1.4;
 }
-.ckm-faq__item:first-of-type { border-top: 1px solid var(--rt-border); }
-.ckm-faq__q { font-size: 1rem; font-weight: 700; color: var(--rt-charcoal); margin: 0 0 0.6rem; line-height: 1.4; }
+.ckm-faq__btn:hover { color: var(--rt-gold); }
+.ckm-faq__chevron { flex-shrink: 0; color: var(--rt-gold); transition: transform 0.2s; }
+.ckm-faq__item--open .ckm-faq__chevron { transform: rotate(180deg); }
+.ckm-faq__panel { padding-bottom: 1.25rem; }
 .ckm-faq__a { font-size: 0.925rem; color: #555; line-height: 1.72; margin: 0; }
 
 /* Responsive */
