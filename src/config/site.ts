@@ -44,10 +44,10 @@ export const contact = {
 
 export const social = {
   /** Full URL e.g. 'https://www.instagram.com/rajtandoor/'. Leave '' to hide. */
-  instagram: 'https://www.instagram.com/rajtandoor/',
-  facebook: 'https://www.facebook.com/rajtandoor/',
-  whatsapp: 'https://wa.me/919824012345',
-  youtube: 'https://www.youtube.com/@rajtandoor',
+  instagram: 'https://www.instagram.com/rajtandoorkitchenequipment/',
+  facebook: 'https://www.facebook.com/profile.php?id=61578121876253',
+  whatsapp: 'https://wa.me/919687861313',
+  youtube: 'https://www.youtube.com/',
   linkedin: '',
 } as const;
 
