@@ -2,73 +2,7 @@
 import { useState, useRef, useEffect } from 'react';
 import Link from 'next/link';
 import { seo } from '../config/site';
-
-type Post = {
-  slug: string;
-  title: string;
-  excerpt: string;
-  category: string;
-  date: string;
-  readTime: string;
-  image: string;
-};
-
-const POSTS: Post[] = [
-  {
-    slug: 'how-to-season-a-new-clay-tandoor',
-    title: 'How to Season a New Clay Tandoor for the First Time',
-    excerpt: 'Proper seasoning extends the life of your tandoor and ensures authentic flavour from day one. Follow these steps before your first commercial service.',
-    category: 'Tips & Care',
-    date: 'Nov 2025',
-    readTime: '5 min',
-    image: '/images/raj-tandoor-product.webp',
-  },
-  {
-    slug: 'choosing-the-right-commercial-gas-stove',
-    title: 'Choosing the Right Commercial Gas Stove for Your Restaurant',
-    excerpt: 'Single burner, double burner, or a full cooking range? We break down what capacity, BTU, and build quality mean for your kitchen throughput.',
-    category: 'Buying Guide',
-    date: 'Oct 2025',
-    readTime: '7 min',
-    image: '/images/raj-tandoor-product.webp',
-  },
-  {
-    slug: 'stainless-steel-kitchen-equipment-maintenance',
-    title: '5 Essential Maintenance Tips for Stainless Steel Kitchen Equipment',
-    excerpt: 'Commercial SS equipment lasts decades with correct care. Learn how to prevent corrosion, maintain shine, and avoid costly repairs.',
-    category: 'Maintenance',
-    date: 'Oct 2025',
-    readTime: '4 min',
-    image: '/images/raj-tandoor-product.webp',
-  },
-  {
-    slug: 'understanding-btu-commercial-kitchen',
-    title: 'Understanding BTU: What It Means for Your Commercial Kitchen',
-    excerpt: "BTU determines how fast and how hot your burners get. Here's how to calculate the right output for your volume without overpaying for capacity you don't need.",
-    category: 'Education',
-    date: 'Sep 2025',
-    readTime: '6 min',
-    image: '/images/raj-tandoor-product.webp',
-  },
-  {
-    slug: 'tandoor-vs-gas-oven-roti-production',
-    title: 'Tandoor vs Gas Oven: Which is Better for Commercial Roti Production?',
-    excerpt: 'Both produce excellent bread, but they suit very different operations. We compare speed, texture, fuel cost, and maintenance overhead.',
-    category: 'Comparison',
-    date: 'Sep 2025',
-    readTime: '8 min',
-    image: '/images/raj-tandoor-product.webp',
-  },
-  {
-    slug: 'cloud-kitchen-equipment-checklist',
-    title: 'Setting Up a Cloud Kitchen: Essential Equipment Checklist',
-    excerpt: "Opening a delivery-only kitchen? Here's the compact, high-output equipment setup that lets you maximise output from a small footprint.",
-    category: 'Business Tips',
-    date: 'Aug 2025',
-    readTime: '6 min',
-    image: '/images/raj-tandoor-product.webp',
-  },
-];
+import { BLOG_POSTS as POSTS } from '../config/blogContent';
 
 const CAT_COLORS: Record<string, string> = {
   'Tips & Care':   '#16a34a',
