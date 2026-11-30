@@ -8,6 +8,7 @@ import { AnnouncementBar } from '../src/components/layout/AnnouncementBar';
 import { SiteHeader } from '../src/components/layout/SiteHeader';
 import { SiteFooter } from '../src/components/layout/SiteFooter';
 import { WhatsAppFAB } from '../src/components/WhatsAppFAB';
+import { CallNowFAB } from '../src/components/CallNowFAB';
 import { SearchOverlay } from '../src/components/search/SearchOverlay';
 import { CookieConsent } from '../src/components/CookieConsent';
 import { ScrollToTop } from '../src/components/ScrollToTop';
@@ -40,6 +41,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           {!isAdmin && <SearchOverlay />}
           {children}
           {!isAdmin && <SiteFooter />}
+          {!isAdmin && <CallNowFAB />}
           {!isAdmin && <WhatsAppFAB />}
           {!isAdmin && <CookieConsent />}
         </Providers>
