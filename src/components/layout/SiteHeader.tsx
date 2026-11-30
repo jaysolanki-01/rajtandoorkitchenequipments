@@ -270,121 +270,121 @@ export function SiteHeader() {
           </div>
         </div>
 
-        {/* Mobile overlay backdrop */}
-        <div className="sh__overlay" onClick={() => setMobileOpen(false)} aria-hidden="true" />
+      </header>
 
-        {/* Mobile nav — right slide-in drawer */}
-        <div
-          id="sh-mobile-nav"
-          ref={mobileNavRef}
-          className="sh__mobile"
-          aria-hidden={!mobileOpen}
-        >
-          {/* Drawer header */}
-          <div className="sh__mobile-head">
-            <button
-              type="button"
-              className="sh__mobile-close"
-              aria-label="Close menu"
-              onClick={() => setMobileOpen(false)}
-            >
-              ✕
-            </button>
-          </div>
+      {/* Overlay + drawer live OUTSIDE <header> so they aren't trapped in its
+          z-index stacking context (z-index:100). They need global z-index. */}
+      <div
+        className={`sh__overlay${mobileOpen ? ' sh__overlay--open' : ''}`}
+        onClick={() => setMobileOpen(false)}
+        aria-hidden="true"
+      />
 
-          <nav aria-label="Mobile navigation">
-            <ul role="list">
-              {/* Products accordion */}
+      <div
+        id="sh-mobile-nav"
+        ref={mobileNavRef}
+        className={`sh__mobile${mobileOpen ? ' sh__mobile--open' : ''}`}
+        aria-hidden={!mobileOpen}
+      >
+        {/* Drawer header */}
+        <div className="sh__mobile-head">
+          <button
+            type="button"
+            className="sh__mobile-close"
+            aria-label="Close menu"
+            onClick={() => setMobileOpen(false)}
+          >
+            ✕
+          </button>
+        </div>
+
+        <nav aria-label="Mobile navigation">
+          <ul role="list">
+            {/* Products accordion */}
+            <li>
+              <button
+                type="button"
+                className="sh__mobile-link sh__mobile-link--btn sh__mobile-prod-toggle"
+                tabIndex={mobileOpen ? 0 : -1}
+                onClick={() => setMobileProdOpen(v => !v)}
+                aria-expanded={mobileProdOpen}
+              >
+                Shop
+                <svg
+                  className={`sh__mobile-prod-caret${mobileProdOpen ? ' sh__mobile-prod-caret--open' : ''}`}
+                  width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <polyline points="6 9 12 15 18 9" />
+                </svg>
+              </button>
+              <div className={`sh__mobile-cats${mobileProdOpen ? ' sh__mobile-cats--open' : ''}`}>
+                {CATEGORIES.map(cat => (
+                  <Link
+                    key={cat.slug}
+                    href={`/shop?category=${cat.slug}`}
+                    className="sh__mobile-cat-link"
+                    tabIndex={mobileOpen && mobileProdOpen ? 0 : -1}
+                    onClick={() => setMobileOpen(false)}
+                  >
+                    {cat.name}
+                  </Link>
+                ))}
+              </div>
+            </li>
+            {nav.map((item) => (
+              <li key={item.href}>
+                <NavLink
+                  to={item.href}
+                  className={({ isActive }) => isActive ? 'sh__mobile-link sh__mobile-link--active' : 'sh__mobile-link'}
+                  end={item.href === '/'}
+                  tabIndex={mobileOpen ? 0 : -1}
+                >
+                  {item.label}
+                </NavLink>
+              </li>
+            ))}
+            <li className="sh__mobile-divider" />
+            <li>
+              <Link href="/wishlist" className="sh__mobile-link" tabIndex={mobileOpen ? 0 : -1}>
+                Wishlist {wishlistCount > 0 && <span className="sh__mobile-badge">{wishlistCount}</span>}
+              </Link>
+            </li>
+            {isLoggedIn ? (
+              <>
+                <li><Link href="/account" className="sh__mobile-link" tabIndex={mobileOpen ? 0 : -1}>My Account ({user?.name})</Link></li>
+                <li><Link href="/account/orders" className="sh__mobile-link" tabIndex={mobileOpen ? 0 : -1}>My Orders</Link></li>
+                <li>
+                  <button type="button" className="sh__mobile-link sh__mobile-link--btn" tabIndex={mobileOpen ? 0 : -1} onClick={() => { logout(); setMobileOpen(false); }}>
+                    Sign out
+                  </button>
+                </li>
+              </>
+            ) : (
               <li>
                 <button
                   type="button"
-                  className="sh__mobile-link sh__mobile-link--btn sh__mobile-prod-toggle"
+                  className="sh__mobile-link sh__mobile-link--btn"
                   tabIndex={mobileOpen ? 0 : -1}
-                  onClick={() => setMobileProdOpen(v => !v)}
-                  aria-expanded={mobileProdOpen}
+                  onClick={() => { setMobileOpen(false); openLogin(); }}
                 >
-                  Shop
-                  <svg
-                    className={`sh__mobile-prod-caret${mobileProdOpen ? ' sh__mobile-prod-caret--open' : ''}`}
-                    width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"
-                    aria-hidden="true"
-                  >
-                    <polyline points="6 9 12 15 18 9" />
-                  </svg>
+                  Login / Sign in
                 </button>
-                <div className={`sh__mobile-cats${mobileProdOpen ? ' sh__mobile-cats--open' : ''}`}>
-                  {CATEGORIES.map(cat => (
-                    <Link
-                      key={cat.slug}
-                      href={`/shop?category=${cat.slug}`}
-                      className="sh__mobile-cat-link"
-                      tabIndex={mobileOpen && mobileProdOpen ? 0 : -1}
-                      onClick={() => setMobileOpen(false)}
-                    >
-                      {cat.name}
-                    </Link>
-                  ))}
-                </div>
               </li>
-              {nav.map((item) => (
-                <li key={item.href}>
-                  <NavLink
-                    to={item.href}
-                    className={({ isActive }) => isActive ? 'sh__mobile-link sh__mobile-link--active' : 'sh__mobile-link'}
-                    end={item.href === '/'}
-                    tabIndex={mobileOpen ? 0 : -1}
-                  >
-                    {item.label}
-                  </NavLink>
-                </li>
-              ))}
-              <li className="sh__mobile-divider" />
-              <li>
-                <Link href="/wishlist" className="sh__mobile-link" tabIndex={mobileOpen ? 0 : -1}>
-                  Wishlist {wishlistCount > 0 && <span className="sh__mobile-badge">{wishlistCount}</span>}
-                </Link>
-              </li>
-              {isLoggedIn ? (
-                <>
-                  <li><Link href="/account" className="sh__mobile-link" tabIndex={mobileOpen ? 0 : -1}>My Account ({user?.name})</Link></li>
-                  <li><Link href="/account/orders" className="sh__mobile-link" tabIndex={mobileOpen ? 0 : -1}>My Orders</Link></li>
-                  <li>
-                    <button type="button" className="sh__mobile-link sh__mobile-link--btn" tabIndex={mobileOpen ? 0 : -1} onClick={() => { logout(); setMobileOpen(false); }}>
-                      Sign out
-                    </button>
-                  </li>
-                </>
-              ) : (
-                <li>
-                  <button
-                    type="button"
-                    className="sh__mobile-link sh__mobile-link--btn"
-                    tabIndex={mobileOpen ? 0 : -1}
-                    onClick={() => { setMobileOpen(false); openLogin(); }}
-                  >
-                    Login / Sign in
-                  </button>
-                </li>
-              )}
-            </ul>
-          </nav>
+            )}
+          </ul>
+        </nav>
 
-          {/* CTA at drawer bottom */}
-          <div className="sh__mobile-cta">
-            <Link href="/contact?type=quote" className="sh__quote-btn" style={{ width: '100%', justifyContent: 'center' }} tabIndex={mobileOpen ? 0 : -1}>
-              Request a Quote
-            </Link>
-          </div>
+        {/* CTA at drawer bottom */}
+        <div className="sh__mobile-cta">
+          <Link href="/contact?type=quote" className="sh__quote-btn" style={{ width: '100%', justifyContent: 'center' }} tabIndex={mobileOpen ? 0 : -1}>
+            Request a Quote
+          </Link>
         </div>
-      </header>
+      </div>
 
       <CartDrawer isOpen={cartOpen} onClose={closeCart} />
-
-      <LoginModal
-        forceOpen={loginOpen}
-        onClose={closeLogin}
-      />
-
+      <LoginModal forceOpen={loginOpen} onClose={closeLogin} />
       <QuickViewModal />
     </>
   );
