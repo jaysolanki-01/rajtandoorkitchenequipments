@@ -396,3 +396,86 @@ export async function updateStockQuantity(id: string, stock_quantity: number | n
   const { error } = await sb.from('products').update({ stock_quantity, ...extra }).eq('id', id);
   if (error) throw new Error(error.message);
 }
+
+// ── Blog Post CRUD ────────────────────────────────────────────────────────────────────────
+
+export type AdminBlogSection = {
+  type: 'p' | 'h2' | 'h3' | 'ul' | 'ol' | 'tip' | 'img';
+  text?: string;
+  items?: string[];
+  src?: string;
+  alt?: string;
+  caption?: string;
+};
+
+export type AdminBlogPost = {
+  id: string;
+  slug: string;
+  title: string;
+  excerpt: string;
+  category: string;
+  date: string;
+  read_time: string;
+  image: string;
+  body: AdminBlogSection[];
+  published: boolean;
+  created_at: string;
+  updated_at: string;
+};
+
+export async function fetchAdminBlogPosts(): Promise<AdminBlogPost[]> {
+  const sb = getClient();
+  const { data, error } = await sb
+    .from('blog_posts')
+    .select('*')
+    .order('created_at', { ascending: false });
+  if (error || !data) return [];
+  return data as AdminBlogPost[];
+}
+
+export async function fetchAdminBlogPostById(id: string): Promise<AdminBlogPost | null> {
+  const sb = getClient();
+  const { data, error } = await sb
+    .from('blog_posts')
+    .select('*')
+    .eq('id', id)
+    .single();
+  if (error || !data) return null;
+  return data as AdminBlogPost;
+}
+
+export async function createBlogPost(payload: Omit<AdminBlogPost, 'id' | 'created_at' | 'updated_at'>): Promise<AdminBlogPost> {
+  const sb = getClient();
+  const { data, error } = await sb
+    .from('blog_posts')
+    .insert(payload)
+    .select()
+    .single();
+  if (error) throw new Error(error.message);
+  return data as AdminBlogPost;
+}
+
+export async function updateBlogPost(id: string, payload: Partial<Omit<AdminBlogPost, 'id' | 'created_at' | 'updated_at'>>): Promise<void> {
+  const sb = getClient();
+  const { error } = await sb
+    .from('blog_posts')
+    .update({ ...payload, updated_at: new Date().toISOString() })
+    .eq('id', id);
+  if (error) throw new Error(error.message);
+}
+
+export async function deleteBlogPost(id: string): Promise<void> {
+  const sb = getClient();
+  const { error } = await sb.from('blog_posts').delete().eq('id', id);
+  if (error) throw new Error(error.message);
+}
+
+export async function uploadBlogImage(file: File, postId: string): Promise<string> {
+  const sb = getClient();
+  const ext = file.name.split('.').pop() ?? 'jpg';
+  const path = `${postId}/${Date.now()}.${ext}`;
+  const { error } = await sb.storage.from('blog-images').upload(path, file, { upsert: true });
+  if (error) throw new Error(error.message);
+  const { data: { publicUrl } } = sb.storage.from('blog-images').getPublicUrl(path);
+  return publicUrl;
+}
