@@ -109,54 +109,121 @@ export function B2BPage() {
 
         {/* ── HERO ─────────────────────────────────────────── */}
         <section className="b2b-hero" ref={heroReveal.ref}>
-          {/* Atmospheric orbs */}
-          <div className="b2b-orb b2b-orb--1" aria-hidden="true" />
-          <div className="b2b-orb b2b-orb--2" aria-hidden="true" />
-          <div className="b2b-orb b2b-orb--3" aria-hidden="true" />
+          {/* Atmospheric background */}
+          <div className="b2b-hero__bg" aria-hidden="true">
+            <div className="b2b-hero__glow b2b-hero__glow--1" />
+            <div className="b2b-hero__glow b2b-hero__glow--2" />
+            <div className="b2b-hero__grid" />
+          </div>
 
           <div className="b2b-hero__inner container">
-            {/* Left — headline */}
+
+            {/* Left — headline + CTAs */}
             <div className={`b2b-hero__copy${heroReveal.vis ? ' b2b-vis' : ''}`}>
-              <span className="b2b-eyebrow">B2B &amp; Bulk Supply</span>
+              <span className="b2b-eyebrow">
+                <span className="b2b-eyebrow__dot" aria-hidden="true" />
+                B2B &amp; Bulk Supply · Ahmedabad
+              </span>
+
               <h1 className="b2b-hero__h1">
-                Commercial kitchens
-                <br />
-                built for
-                <br />
+                Commercial kitchens<br />
+                built for{' '}
                 <span className={`b2b-hero__cycle${cycleIn ? ' b2b-cycle-in' : ' b2b-cycle-out'}`}>
                   {CYCLE_WORDS[cycleIdx]}
                 </span>
               </h1>
+
               <p className="b2b-hero__sub">
-                Volume pricing, custom fabrication, dedicated account management. Everything a growing food business needs to equip fast and scale confidently.
+                Volume pricing, custom fabrication &amp; dedicated account management — everything a growing food business needs to equip fast and scale confidently across India.
               </p>
+
               <div className="b2b-hero__ctas">
-                <a href={`https://wa.me/${'+919687861313'.replace(/\D/g, '')}?text=Hi%2C%20I%20want%20to%20enquire%20about%20B2B%20pricing`}
-                   target="_blank" rel="noopener noreferrer"
-                   className="b2b-btn b2b-btn--gold">
+                <a
+                  href={`https://wa.me/${'+919687861313'.replace(/\D/g, '')}?text=Hi%2C%20I%20want%20to%20enquire%20about%20B2B%20pricing`}
+                  target="_blank" rel="noopener noreferrer"
+                  className="b2b-btn b2b-btn--gold"
+                >
                   Get B2B Quote
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m5 12 14 0M13 6l6 6-6 6"/></svg>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
                 </a>
                 <Link href="/contact" className="b2b-btn b2b-btn--outline">Talk to Sales</Link>
               </div>
+
+              {/* Trust chips */}
+              <div className="b2b-hero__chips">
+                <span className="b2b-hero__chip">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                  2-Year Warranty
+                </span>
+                <span className="b2b-hero__chip">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 2H2v10l9.29 9.29c.94.94 2.48.94 3.42 0l6.58-6.58c.94-.94.94-2.48 0-3.42L12 2zM7 7h.01"/></svg>
+                  Volume Discounts
+                </span>
+                <span className="b2b-hero__chip">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="1" y="3" width="15" height="13" rx="1"/><path d="M16 8h4l3 5v3h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+                  Pan India Delivery
+                </span>
+                <span className="b2b-hero__chip">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+                  Custom Fabrication
+                </span>
+              </div>
             </div>
 
-            {/* Right — stat grid */}
-            <div className={`b2b-hero__stats${heroReveal.vis ? ' b2b-vis' : ''}`}>
-              {[
-                { n: 500, s: '+', l: 'Businesses Served' },
-                { n: 15,  s: ' yrs', l: 'Industry Experience' },
-                { n: 2000, s: '+', l: 'Units Installed' },
-                { n: 98, s: '%', l: 'Client Retention' },
-              ].map((st, i) => (
-                <div key={i} className="b2b-stat-card" style={{ animationDelay: `${0.1 + i * 0.1}s` }}>
-                  <span className="b2b-stat-card__n">
-                    <CountUp to={st.n} suffix={st.s} />
-                  </span>
-                  <span className="b2b-stat-card__l">{st.l}</span>
-                </div>
-              ))}
+            {/* Right — stat panel */}
+            <div className={`b2b-hero__panel${heroReveal.vis ? ' b2b-vis' : ''}`} aria-label="Key statistics">
+              {/* Decorative ring */}
+              <div className="b2b-hero__ring" aria-hidden="true">
+                <svg viewBox="0 0 320 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="160" cy="160" r="155" stroke="rgba(195,162,104,0.12)" strokeWidth="1"/>
+                  <circle cx="160" cy="160" r="130" stroke="rgba(195,162,104,0.08)" strokeWidth="1"/>
+                  <circle cx="160" cy="160" r="105" stroke="rgba(195,162,104,0.06)" strokeWidth="1"/>
+                  {/* Dashes on outer ring */}
+                  {Array.from({ length: 24 }).map((_, i) => {
+                    const a = (i / 24) * Math.PI * 2;
+                    const r1 = 148, r2 = 158;
+                    return (
+                      <line key={i}
+                        x1={160 + r1 * Math.cos(a)} y1={160 + r1 * Math.sin(a)}
+                        x2={160 + r2 * Math.cos(a)} y2={160 + r2 * Math.sin(a)}
+                        stroke={`rgba(195,162,104,${i % 6 === 0 ? '0.5' : '0.15'})`}
+                        strokeWidth={i % 6 === 0 ? '2' : '1'}
+                      />
+                    );
+                  })}
+                </svg>
+              </div>
+
+              {/* Stat cards */}
+              <div className="b2b-hero__stat-grid">
+                {[
+                  { n: 500,  s: '+',    l: 'Businesses Served',    icon: 'M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75' },
+                  { n: 15,   s: ' yrs', l: 'Industry Experience',  icon: 'M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10zM9 12l2 2 4-4' },
+                  { n: 2000, s: '+',    l: 'Units Installed',       icon: 'M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z' },
+                  { n: 98,   s: '%',   l: 'Client Retention',      icon: 'M22 11.08V12a10 10 0 1 1-5.93-9.14M22 4 12 14.01l-3-3' },
+                ].map((st, i) => (
+                  <div key={i} className="b2b-hero__stat" style={{ animationDelay: `${0.2 + i * 0.1}s` }}>
+                    <div className="b2b-hero__stat-icon" aria-hidden="true">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                        <path d={st.icon}/>
+                      </svg>
+                    </div>
+                    <span className="b2b-hero__stat-n">
+                      <CountUp to={st.n} suffix={st.s} />
+                    </span>
+                    <span className="b2b-hero__stat-l">{st.l}</span>
+                  </div>
+                ))}
+              </div>
+
+              {/* Centre badge */}
+              <div className="b2b-hero__centre-badge" aria-hidden="true">
+                <span className="b2b-hero__centre-badge__label">Ahmedabad's</span>
+                <span className="b2b-hero__centre-badge__val">#1</span>
+                <span className="b2b-hero__centre-badge__sub">B2B Kitchen<br/>Equipment</span>
+              </div>
             </div>
+
           </div>
 
           {/* Scroll cue */}
@@ -309,15 +376,15 @@ export function B2BPage() {
 const B2B_CSS = `
 /* Root tokens */
 .b2b {
-  --b2b-bg:   #06080f;
-  --b2b-bg2:  #0a0e1a;
-  --b2b-card: #0d1220;
-  --b2b-gold: #c4882a;
-  --b2b-gold2:#e4a84a;
-  --b2b-line: rgba(196,136,42,0.18);
+  --b2b-bg:   #0c0804;
+  --b2b-bg2:  #0f0a05;
+  --b2b-card: #140d06;
+  --b2b-gold: #c3a268;
+  --b2b-gold2:#d4b47a;
+  --b2b-line: rgba(195,162,104,0.18);
   --b2b-glass:rgba(255,255,255,0.03);
   background: var(--b2b-bg);
-  color: #fff;
+  color: #f0ece4;
   overflow-x: hidden;
 }
 
@@ -376,19 +443,9 @@ const B2B_CSS = `
 .b2b-btn--ghost:hover { color: rgba(255,255,255,0.85); }
 .b2b-btn--lg { padding: 1.1rem 2.2rem; font-size: 1rem; }
 
-/* ── Orbs ── */
-.b2b-orb {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(80px);
-  pointer-events: none;
-  animation: b2b-float 8s ease-in-out infinite;
-}
-.b2b-orb--1 { width: 420px; height: 420px; background: rgba(196,136,42,0.1); top: -60px; right: 10%; animation-delay: 0s; }
-.b2b-orb--2 { width: 280px; height: 280px; background: rgba(80,120,220,0.08); bottom: 10%; left: 5%; animation-delay: -3s; }
-.b2b-orb--3 { width: 200px; height: 200px; background: rgba(196,136,42,0.07); top: 40%; left: 30%; animation-delay: -6s; }
-.b2b-orb--cta1 { width: 500px; height: 500px; background: rgba(196,136,42,0.12); top: -100px; left: -100px; animation-delay: 0s; }
-.b2b-orb--cta2 { width: 300px; height: 300px; background: rgba(100,80,220,0.1); bottom: -60px; right: 5%; animation-delay: -4s; }
+/* ── CTA section orbs (kept for bottom CTA) ── */
+.b2b-orb--cta1 { position: absolute; width: 500px; height: 500px; border-radius: 50%; filter: blur(80px); pointer-events: none; background: rgba(195,162,104,0.12); top: -100px; left: -100px; animation: b2b-float 8s ease-in-out infinite; }
+.b2b-orb--cta2 { position: absolute; width: 300px; height: 300px; border-radius: 50%; filter: blur(80px); pointer-events: none; background: rgba(100,80,220,0.08); bottom: -60px; right: 5%; animation: b2b-float 8s 4s ease-in-out infinite; }
 
 @keyframes b2b-float {
   0%,100% { transform: translateY(0) scale(1); }
@@ -416,9 +473,34 @@ const B2B_CSS = `
   display: flex; flex-direction: column; justify-content: center;
   overflow: hidden;
   padding: 7rem 0 5rem;
-  background: radial-gradient(ellipse at 70% 10%, rgba(196,136,42,0.07) 0%, transparent 60%),
-              radial-gradient(ellipse at 10% 80%, rgba(60,80,180,0.06) 0%, transparent 55%),
-              var(--b2b-bg);
+  background: var(--b2b-bg);
+}
+
+/* Hero background atmosphere */
+.b2b-hero__bg {
+  position: absolute; inset: 0; pointer-events: none; z-index: 0;
+}
+.b2b-hero__glow {
+  position: absolute; border-radius: 50%;
+  filter: blur(100px);
+}
+.b2b-hero__glow--1 {
+  width: 55vw; height: 55vw;
+  top: -10vw; right: -5vw;
+  background: radial-gradient(circle, rgba(195,162,104,0.13) 0%, rgba(195,162,104,0.04) 55%, transparent 75%);
+}
+.b2b-hero__glow--2 {
+  width: 40vw; height: 40vw;
+  bottom: 5vw; left: 0;
+  background: radial-gradient(circle, rgba(195,162,104,0.07) 0%, transparent 65%);
+}
+.b2b-hero__grid {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(195,162,104,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(195,162,104,0.04) 1px, transparent 1px);
+  background-size: 60px 60px;
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 40%, black 20%, transparent 80%);
 }
 
 .b2b-hero__inner {
@@ -429,19 +511,32 @@ const B2B_CSS = `
   position: relative; z-index: 1;
 }
 
+/* Left copy */
 .b2b-hero__copy { opacity: 0; transform: translateY(40px); transition: opacity 0.9s 0.1s, transform 0.9s 0.1s; }
 .b2b-hero__copy.b2b-vis { opacity: 1; transform: translateY(0); }
 
+.b2b-eyebrow__dot {
+  display: inline-block; width: 6px; height: 6px; border-radius: 50%;
+  background: var(--b2b-gold); flex-shrink: 0;
+  animation: b2b-pulse 2s 0.7s ease-in-out infinite;
+  vertical-align: middle; margin-right: 0.4rem;
+}
+@keyframes b2b-pulse {
+  0%,100% { opacity:1; transform:scale(1); }
+  50%      { opacity:0.4; transform:scale(0.7); }
+}
+
 .b2b-hero__h1 {
-  font-size: clamp(2.6rem, 5vw, 4.5rem);
+  font-size: clamp(2.6rem, 5vw, 4.4rem);
   font-weight: 900;
   line-height: 1.08;
   letter-spacing: -0.03em;
+  color: #f5f0e8;
   margin: 0.6rem 0 1.4rem;
 }
 
 .b2b-hero__cycle {
-  display: block;
+  display: inline;
   color: var(--b2b-gold);
   transition: opacity 0.3s, transform 0.3s;
   min-height: 1.1em;
@@ -450,56 +545,114 @@ const B2B_CSS = `
 .b2b-cycle-out { opacity: 0; transform: translateY(16px); }
 
 .b2b-hero__sub {
-  color: rgba(255,255,255,0.6);
+  color: rgba(240,236,228,0.65);
   font-size: 1.05rem;
   line-height: 1.7;
   max-width: 46ch;
-  margin: 0 0 2.2rem;
+  margin: 0 0 2rem;
 }
-.b2b-hero__ctas { display: flex; gap: 1rem; flex-wrap: wrap; }
+.b2b-hero__ctas { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.75rem; }
 
-.b2b-hero__stats {
-  display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+/* Trust chips */
+.b2b-hero__chips {
+  display: flex; flex-wrap: wrap; gap: 0.5rem;
+}
+.b2b-hero__chip {
+  display: inline-flex; align-items: center; gap: 0.35rem;
+  font-size: 0.72rem; font-weight: 500; letter-spacing: 0.03em;
+  padding: 0.3rem 0.75rem;
+  border: 1px solid rgba(195,162,104,0.22);
+  border-radius: 100px;
+  color: rgba(240,236,228,0.6);
+  background: rgba(195,162,104,0.06);
+}
+.b2b-hero__chip svg { color: var(--b2b-gold); flex-shrink: 0; }
+
+/* Right panel */
+.b2b-hero__panel {
+  position: relative;
+  display: flex; align-items: center; justify-content: center;
   opacity: 0; transform: translateY(40px);
   transition: opacity 0.9s 0.3s, transform 0.9s 0.3s;
+  min-height: 360px;
 }
-.b2b-hero__stats.b2b-vis { opacity: 1; transform: translateY(0); }
+.b2b-hero__panel.b2b-vis { opacity: 1; transform: translateY(0); }
 
-.b2b-stat-card {
-  background: var(--b2b-glass);
-  border: 1px solid var(--b2b-line);
-  backdrop-filter: blur(16px);
-  border-radius: 16px;
-  padding: 1.8rem 1.5rem;
-  transition: transform 0.25s, border-color 0.25s, background 0.25s;
+/* Decorative ring */
+.b2b-hero__ring {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  animation: b2b-ring-spin 60s linear infinite;
 }
-.b2b-stat-card:hover {
-  transform: translateY(-4px);
-  border-color: rgba(196,136,42,0.4);
-  background: rgba(255,255,255,0.05);
+.b2b-hero__ring svg { width: 100%; max-width: 320px; }
+@keyframes b2b-ring-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+/* Centre badge */
+.b2b-hero__centre-badge {
+  position: absolute;
+  display: flex; flex-direction: column; align-items: center;
+  text-align: center;
+  pointer-events: none;
 }
-.b2b-stat-card__n {
-  display: block;
-  font-size: clamp(2rem, 3.5vw, 2.8rem);
-  font-weight: 900;
-  color: var(--b2b-gold);
-  letter-spacing: -0.03em;
-  line-height: 1;
-  margin-bottom: 0.4rem;
+.b2b-hero__centre-badge__label {
+  font-size: 0.65rem; font-weight: 600; letter-spacing: 0.1em;
+  text-transform: uppercase; color: rgba(195,162,104,0.6);
+  margin-bottom: 0.1rem;
 }
-.b2b-stat-card__l {
-  font-size: 0.8rem;
-  color: rgba(255,255,255,0.5);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+.b2b-hero__centre-badge__val {
+  font-size: 3.5rem; font-weight: 900; line-height: 1;
+  color: var(--b2b-gold); letter-spacing: -0.04em;
+}
+.b2b-hero__centre-badge__sub {
+  font-size: 0.72rem; font-weight: 600; letter-spacing: 0.06em;
+  text-transform: uppercase; color: rgba(240,236,228,0.5);
+  line-height: 1.4;
+}
+
+/* Stat grid — 2×2 around the ring */
+.b2b-hero__stat-grid {
+  position: absolute; inset: 0;
+  pointer-events: none;
+}
+.b2b-hero__stat {
+  position: absolute;
+  display: flex; flex-direction: column; align-items: center; gap: 0.2rem;
+  background: rgba(20,13,6,0.9);
+  border: 1px solid rgba(195,162,104,0.25);
+  backdrop-filter: blur(12px);
+  border-radius: 14px;
+  padding: 1rem 1.1rem;
+  min-width: 110px;
+  text-align: center;
+  opacity: 0;
+  animation: b2b-stat-pop 0.5s ease forwards;
+}
+.b2b-hero__stat:nth-child(1) { top: 0; left: 0; }
+.b2b-hero__stat:nth-child(2) { top: 0; right: 0; }
+.b2b-hero__stat:nth-child(3) { bottom: 0; left: 0; }
+.b2b-hero__stat:nth-child(4) { bottom: 0; right: 0; }
+.b2b-hero__panel.b2b-vis .b2b-hero__stat { animation: b2b-stat-pop 0.5s ease forwards; }
+@keyframes b2b-stat-pop { from { opacity:0; transform:scale(0.85); } to { opacity:1; transform:scale(1); } }
+
+.b2b-hero__stat-icon {
+  width: 18px; height: 18px; color: var(--b2b-gold); opacity: 0.8; margin-bottom: 0.1rem;
+}
+.b2b-hero__stat-n {
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  font-weight: 900; color: var(--b2b-gold);
+  letter-spacing: -0.03em; line-height: 1;
+}
+.b2b-hero__stat-l {
+  font-size: 0.65rem; color: rgba(240,236,228,0.5);
+  letter-spacing: 0.04em; text-transform: uppercase; line-height: 1.3;
 }
 
 /* Scroll cue */
 .b2b-scroll-cue {
   position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
   width: 28px; height: 48px;
-  border: 2px solid rgba(255,255,255,0.15);
-  border-radius: 20px;
+  border: 2px solid rgba(195,162,104,0.2);
+  border-radius: 20px; z-index: 1;
 }
 .b2b-scroll-cue span {
   display: block; width: 4px; height: 10px;
@@ -745,7 +898,8 @@ const B2B_CSS = `
 @media (max-width: 768px) {
   .b2b-hero__inner { grid-template-columns: 1fr; gap: 3rem; }
   .b2b-hero__h1 { font-size: clamp(2.2rem, 8vw, 3rem); }
-  .b2b-hero__stats { grid-template-columns: 1fr 1fr; }
+  .b2b-hero__panel { min-height: 280px; }
+  .b2b-hero__stat { min-width: 90px; padding: 0.75rem 0.9rem; }
   .b2b-bento { grid-template-columns: 1fr; }
   .b2b-bento__card--wide { grid-column: span 1; }
   .b2b-industries { grid-template-columns: 1fr 1fr; }
@@ -758,7 +912,7 @@ const B2B_CSS = `
 
 @media (max-width: 480px) {
   .b2b-industries { grid-template-columns: 1fr; }
-  .b2b-hero__stats { grid-template-columns: 1fr 1fr; }
+  .b2b-hero__centre-badge__val { font-size: 2.8rem; }
   .b2b-hero__ctas { flex-direction: column; }
 }
 `;
