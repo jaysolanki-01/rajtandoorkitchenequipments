@@ -118,6 +118,24 @@ function HeroTitle() {
   );
 }
 
+/* ── Founder initials avatar ────────────────────────────────────────────── */
+function FounderAvatar() {
+  return (
+    <div className="ab-founder__avatar" aria-hidden="true">
+      <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" className="ab-founder__avatar-svg">
+        <circle cx="60" cy="60" r="60" fill="url(#founderGrad)" />
+        <text x="50%" y="54%" dominantBaseline="middle" textAnchor="middle" fill="rgba(255,255,255,0.95)" fontSize="40" fontWeight="800" fontFamily="system-ui, sans-serif" letterSpacing="-2">ZM</text>
+        <defs>
+          <radialGradient id="founderGrad" cx="38%" cy="35%" r="75%">
+            <stop offset="0%" stopColor="#c3a268" stopOpacity="0.9" />
+            <stop offset="100%" stopColor="#6b4c1e" />
+          </radialGradient>
+        </defs>
+      </svg>
+    </div>
+  );
+}
+
 /* ── Scroll-reveal hook ─────────────────────────────────────────────────── */
 function useInView(threshold = 0.15) {
   const ref = useRef<HTMLDivElement>(null);
@@ -205,7 +223,7 @@ export function AboutPage() {
             <div className="ab-hero__badge">
               <span className="ab-hero__badge-ring" aria-hidden="true" />
               <span className="ab-hero__badge-dot" />
-              Commercial Kitchen Specialists
+              Raj Tandoor &amp; Kitchen Equipment · Est. 2021
             </div>
 
             {/* Animated title */}
@@ -213,8 +231,7 @@ export function AboutPage() {
 
             {/* Subtitle with reveal */}
             <p className="ab-hero__sub">
-              {brand.fullName} supplies professional-grade tandoors and kitchen equipment
-              trusted by restaurants, hotels, and catering businesses across India.
+              <strong>Raj Tandoor &amp; Kitchen Equipment</strong> — Ahmedabad's leading commercial tandoor manufacturer, supplying restaurants, hotels, and catering businesses across India since 2021.
             </p>
 
             {/* CTAs with glow */}
@@ -231,23 +248,23 @@ export function AboutPage() {
             <div className="container">
               <div className="ab-stats-bar__grid">
                 <div className="ab-stats-bar__item">
-                  <strong className="ab-stats-bar__num"><Counter to={500} suffix="+" /></strong>
+                  <strong className="ab-stats-bar__num"><Counter to={600} suffix="+" /></strong>
                   <span className="ab-stats-bar__label">Restaurants Served</span>
                 </div>
                 <div className="ab-stats-bar__divider" aria-hidden="true" />
                 <div className="ab-stats-bar__item">
-                  <strong className="ab-stats-bar__num"><Counter to={12} suffix="+" /></strong>
+                  <strong className="ab-stats-bar__num"><Counter to={20} suffix="+" /></strong>
                   <span className="ab-stats-bar__label">Product Variants</span>
                 </div>
                 <div className="ab-stats-bar__divider" aria-hidden="true" />
                 <div className="ab-stats-bar__item">
-                  <strong className="ab-stats-bar__num"><Counter to={100} suffix="%" /></strong>
-                  <span className="ab-stats-bar__label">Commercial Grade</span>
+                  <strong className="ab-stats-bar__num">Since 2021</strong>
+                  <span className="ab-stats-bar__label">Ahmedabad, Gujarat</span>
                 </div>
                 <div className="ab-stats-bar__divider" aria-hidden="true" />
                 <div className="ab-stats-bar__item">
                   <strong className="ab-stats-bar__num">Pan-India</strong>
-                  <span className="ab-stats-bar__label">Delivery Available</span>
+                  <span className="ab-stats-bar__label">Delivery &amp; Installation</span>
                 </div>
               </div>
             </div>
@@ -258,18 +275,18 @@ export function AboutPage() {
         <section className="ab-story" aria-labelledby="story-h2">
           <div className="container ab-story__inner">
             <Reveal className="ab-story__text">
-              <span className="ab-label">Our Story</span>
+              <span className="ab-label">Our Story · Est. 2021</span>
               <h2 id="story-h2" className="ab-h2">Where Tradition Meets<br />Commercial Excellence</h2>
               <p className="ab-story__para">
-                Raj Tandoor was born from a simple conviction: commercial kitchens deserve equipment
-                that can keep up with the pace of professional cooking. We set out to design tandoors
-                and kitchen equipment that marry centuries-old clay-fired techniques with the durability
-                demanded by modern food-service operations.
+                <strong>Raj Tandoor &amp; Kitchen Equipment</strong> was founded in 2021 in Ahmedabad, Gujarat,
+                with a simple conviction: commercial kitchens deserve equipment built for the relentless pace
+                of professional cooking. We set out to manufacture tandoors and kitchen equipment that marry
+                centuries-old clay-fired techniques with the durability demanded by modern food-service operations.
               </p>
               <p className="ab-story__para">
-                Today our stainless-steel tandoors grace the kitchens of restaurants, hotels, dhabas,
-                and catering businesses across India, trusted for their consistent performance,
-                hygienic construction, and low maintenance.
+                From our manufacturing base in Ahmedabad, Raj Tandoor stainless-steel tandoors and commercial kitchen
+                equipment now serve restaurants, hotels, dhabas, and catering businesses right across India — trusted
+                for consistent performance, hygienic construction, and low-maintenance operation.
               </p>
               <div className="ab-story__highlights">
                 <div className="ab-story__hl">
@@ -302,7 +319,65 @@ export function AboutPage() {
           </div>
         </section>
 
-        {/* ── 3. WHAT WE OFFER ─────────────────────────────────────────── */}
+        {/* ── 3. FOUNDER PROFILE ───────────────────────────────────────── */}
+        <section className="ab-founder" aria-labelledby="founder-h2">
+          <div className="container">
+            <Reveal>
+              <span className="ab-label">The Person Behind the Brand</span>
+              <h2 id="founder-h2" className="ab-h2">Meet the Founder</h2>
+            </Reveal>
+            <Reveal delay={80}>
+              <div className="ab-founder__card">
+                <div className="ab-founder__card-left">
+                  <FounderAvatar />
+                  <div className="ab-founder__id">
+                    <h3 className="ab-founder__name">Zuber Mansuri</h3>
+                    <p className="ab-founder__role">Founder &amp; Director</p>
+                    <p className="ab-founder__company">Raj Tandoor &amp; Kitchen Equipment</p>
+                    <div className="ab-founder__meta">
+                      <span className="ab-founder__meta-tag">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                        Ahmedabad, Gujarat
+                      </span>
+                      <span className="ab-founder__meta-tag">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                        Founded 2021
+                      </span>
+                    </div>
+                  </div>
+                </div>
+                <div className="ab-founder__card-right">
+                  <blockquote className="ab-founder__quote">
+                    <svg className="ab-founder__quote-mark" width="36" height="36" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/></svg>
+                    <p>
+                      I started Raj Tandoor because I saw commercial kitchens settling for equipment
+                      that wasn't built for them. Every dhaba owner, every hotel chef, every caterer
+                      deserves a tandoor that works as hard as they do — built to last, built to perform,
+                      built right here in Gujarat.
+                    </p>
+                    <footer>— Zuber Mansuri, Founder</footer>
+                  </blockquote>
+                  <div className="ab-founder__pillars">
+                    <div className="ab-founder__pillar">
+                      <strong>Vision</strong>
+                      <p>Make Raj Tandoor &amp; Kitchen Equipment the most trusted name in commercial kitchen equipment across India.</p>
+                    </div>
+                    <div className="ab-founder__pillar">
+                      <strong>Approach</strong>
+                      <p>Every product is sourced, tested, and backed personally — no compromise on build quality or after-sales support.</p>
+                    </div>
+                    <div className="ab-founder__pillar">
+                      <strong>Reach</strong>
+                      <p>From a base in Ahmedabad, Raj Tandoor now serves 600+ commercial kitchens pan-India, with direct consultation on every order.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </Reveal>
+          </div>
+        </section>
+
+        {/* ── 5. WHAT WE OFFER ─────────────────────────────────────────── */}
         <section className="ab-offer" aria-labelledby="offer-h2">
           <div className="container">
             <Reveal>
