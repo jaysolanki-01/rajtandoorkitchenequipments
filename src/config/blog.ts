@@ -21,7 +21,7 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     slug: 'commercial-kitchen-setup-checklist',
     title: 'Complete Commercial Kitchen Setup Checklist for 2025',
-    excerpt: 'Opening a restaurant or cloud kitchen? Here's the essential equipment checklist — from cooking ranges and fryers to ventilation, refrigeration, and fabrication.',
+    excerpt: "Opening a restaurant or cloud kitchen? Here's the essential equipment checklist — from cooking ranges and fryers to ventilation, refrigeration, and fabrication.",
     date: '2024-11-10',
     readTime: '7 min read',
     category: 'Commercial Kitchen',
