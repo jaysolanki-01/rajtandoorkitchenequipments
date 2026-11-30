@@ -91,28 +91,23 @@ function EmberCanvas() {
 
 /* ── Word-split animated headline ────────────────────────────────────────── */
 function HeroTitle() {
-  const line1 = ['Built', 'for', 'the'];
-  const line2 = ['Crafted', 'for', 'the'];
+  const line1 = ['Built', 'in'];
+  const line2 = ['Delivered', 'to', 'the'];
   return (
-    <h1 className="ab-hero__title" aria-label="Built for the Heat, Crafted for the Kitchen.">
+    <h1 className="ab-hero__title" aria-label="Built in Gujarat, Delivered to the World.">
       <span className="ab-hero__title-line">
         {line1.map((w, i) => (
           <span key={w} className="ab-hero__word" style={{ '--wi': i } as React.CSSProperties}>{w}</span>
         ))}
-        <span className="ab-hero__word ab-hero__word--gold" style={{ '--wi': 3 } as React.CSSProperties}>
-          Heat
-          <svg className="ab-hero__flame" viewBox="0 0 24 24" aria-hidden="true" width="28" height="28">
-            <path d="M12 2C9 7 7 9 7 13a5 5 0 0 0 10 0c0-2.5-1-5-5-11zM9.5 15.5c-.5-1.5.5-3 2.5-4.5-1 2.5 0 4 1.5 4.5-2 1-3.5 1-4 0z" fill="currentColor"/>
-          </svg>
-        </span>
-        <span className="ab-hero__word" style={{ '--wi': 4 } as React.CSSProperties}>,</span>
+        <span className="ab-hero__word ab-hero__word--gold" style={{ '--wi': 2 } as React.CSSProperties}>Gujarat</span>
+        <span className="ab-hero__word" style={{ '--wi': 3 } as React.CSSProperties}>,</span>
       </span>
       <span className="ab-hero__title-line">
         {line2.map((w, i) => (
-          <span key={w} className="ab-hero__word" style={{ '--wi': i + 5 } as React.CSSProperties}>{w}</span>
+          <span key={w} className="ab-hero__word" style={{ '--wi': i + 4 } as React.CSSProperties}>{w}</span>
         ))}
-        <span className="ab-hero__word ab-hero__word--gold" style={{ '--wi': 8 } as React.CSSProperties}>Kitchen</span>
-        <span className="ab-hero__word" style={{ '--wi': 9 } as React.CSSProperties}>.</span>
+        <span className="ab-hero__word ab-hero__word--gold" style={{ '--wi': 7 } as React.CSSProperties}>World</span>
+        <span className="ab-hero__word" style={{ '--wi': 8 } as React.CSSProperties}>.</span>
       </span>
     </h1>
   );
@@ -594,16 +589,20 @@ export function AboutPage() {
             </Reveal>
             <div className="ab-serve__grid">
               {[
-                { icon: '🍽️', label: 'Restaurants' },
-                { icon: '🏨', label: 'Hotels' },
-                { icon: '🍱', label: 'Catering Businesses' },
-                { icon: '🏫', label: 'Institutional Kitchens' },
-                { icon: '🛒', label: 'Cloud Kitchens' },
-                { icon: '🎪', label: 'Event Caterers' },
+                { d: 'M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3zm0 0v7', label: 'Restaurants' },
+                { d: 'M4 2h16a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1zM9 22v-5h6v5M8 7h2M14 7h2M8 11h2M14 11h2M8 15h2M14 15h2', label: 'Hotels' },
+                { d: 'M6 13.87A4 4 0 0 1 7.41 6a5.11 5.11 0 0 1 1.05-1.54 5 5 0 0 1 7.08 0A5.11 5.11 0 0 1 16.59 6 4 4 0 0 1 18 13.87V21H6zM6 17h12', label: 'Catering Businesses' },
+                { d: 'M2 20h20M4 20V8h16v12M4 8V4h16v4M8 12h2M14 12h2M8 16h2M14 16h2M11 20v-4h2v4', label: 'Institutional Kitchens' },
+                { d: 'M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9z', label: 'Cloud Kitchens' },
+                { d: 'M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z', label: 'Event Caterers' },
               ].map((s, i) => (
                 <Reveal key={s.label} delay={i * 60}>
                   <div className="ab-serve__item">
-                    <span className="ab-serve__icon" aria-hidden="true">{s.icon}</span>
+                    <span className="ab-serve__icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                        <path d={s.d}/>
+                      </svg>
+                    </span>
                     <span className="ab-serve__label">{s.label}</span>
                   </div>
                 </Reveal>
@@ -612,7 +611,155 @@ export function AboutPage() {
           </div>
         </section>
 
-        {/* ── 8. CTA ───────────────────────────────────────────────────── */}
+        {/* ── 8. GLOBAL REACH ─────────────────────────────────────────── */}
+        <section className="ab-reach" aria-labelledby="reach-h2">
+          <div className="container">
+            <Reveal>
+              <span className="ab-label">Global Reach</span>
+              <h2 id="reach-h2" className="ab-h2 ab-h2--center">From Gujarat, to the World</h2>
+              <p className="ab-reach__sub">
+                Engineered in Ahmedabad, our tandoors and commercial kitchen equipment reach
+                restaurants, hotels, and cloud kitchens across India and international markets.
+              </p>
+            </Reveal>
+            <Reveal delay={80}>
+              <div className="ab-reach__globe-wrap">
+                <div className="ab-reach__globe-inner">
+                  <svg className="ab-reach__map" viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <defs>
+                      <radialGradient id="earthGlow" cx="68%" cy="43%" r="50%">
+                        <stop offset="0%" stopColor="rgba(195,162,104,0.1)"/>
+                        <stop offset="100%" stopColor="rgba(0,0,0,0)"/>
+                      </radialGradient>
+                    </defs>
+                    <rect width="800" height="400" fill="url(#earthGlow)"/>
+                    {/* Graticule lines */}
+                    {[80,130,200,270,340].map(y => (
+                      <line key={y} x1="0" y1={y} x2="800" y2={y} stroke="rgba(255,255,255,0.03)" strokeWidth="0.5"/>
+                    ))}
+                    {[133,267,400,533,667].map(x => (
+                      <line key={x} x1={x} y1="0" x2={x} y2="400" stroke="rgba(255,255,255,0.03)" strokeWidth="0.5"/>
+                    ))}
+                    {/* Greenland */}
+                    <path d="M252,36 L298,28 L336,38 L342,54 L325,67 L290,70 L255,60Z" fill="rgba(100,140,180,0.12)" stroke="rgba(100,140,180,0.25)" strokeWidth="0.5"/>
+                    {/* North America */}
+                    <path d="M85,68 L192,60 L262,88 L268,120 L258,158 L238,196 L190,215 L158,218 L115,195 L82,155 L70,110Z" fill="rgba(100,140,180,0.12)" stroke="rgba(100,140,180,0.25)" strokeWidth="0.5"/>
+                    {/* South America */}
+                    <path d="M155,228 L218,222 L248,258 L248,302 L232,348 L205,370 L174,362 L148,330 L142,290 L148,256Z" fill="rgba(100,140,180,0.12)" stroke="rgba(100,140,180,0.25)" strokeWidth="0.5"/>
+                    {/* Europe */}
+                    <path d="M355,78 L412,68 L455,80 L462,110 L445,130 L418,135 L386,122 L362,100Z" fill="rgba(100,140,180,0.12)" stroke="rgba(100,140,180,0.25)" strokeWidth="0.5"/>
+                    {/* Africa */}
+                    <path d="M380,145 L428,138 L462,152 L468,188 L460,225 L445,265 L428,300 L408,318 L378,312 L350,290 L340,255 L344,220 L356,188 L366,162Z" fill="rgba(100,140,180,0.12)" stroke="rgba(100,140,180,0.25)" strokeWidth="0.5"/>
+                    {/* Arabian Peninsula */}
+                    <path d="M462,148 L496,140 L530,148 L542,170 L532,196 L510,206 L485,200 L464,180Z" fill="rgba(100,140,180,0.12)" stroke="rgba(100,140,180,0.25)" strokeWidth="0.5"/>
+                    {/* Main Asia */}
+                    <path d="M462,68 L548,56 L640,56 L714,70 L744,100 L740,140 L718,165 L680,180 L638,192 L598,196 L558,192 L522,180 L490,162 L468,138 L455,108Z" fill="rgba(100,140,180,0.12)" stroke="rgba(100,140,180,0.25)" strokeWidth="0.5"/>
+                    {/* India — highlighted gold */}
+                    <path d="M548,138 L580,128 L618,138 L625,155 L615,172 L598,182 L578,190 L560,184 L546,172 L538,155Z" fill="rgba(195,162,104,0.2)" stroke="rgba(195,162,104,0.55)" strokeWidth="1"/>
+                    {/* SE Asia */}
+                    <path d="M638,180 L668,172 L692,185 L700,208 L682,225 L656,228 L636,215Z" fill="rgba(100,140,180,0.12)" stroke="rgba(100,140,180,0.25)" strokeWidth="0.5"/>
+                    {/* Japan */}
+                    <path d="M705,108 L718,102 L730,110 L728,128 L714,133 L704,124Z" fill="rgba(100,140,180,0.12)" stroke="rgba(100,140,180,0.25)" strokeWidth="0.5"/>
+                    {/* Australia */}
+                    <path d="M645,268 L715,258 L762,278 L770,315 L748,348 L715,358 L672,352 L648,328 L635,302Z" fill="rgba(100,140,180,0.12)" stroke="rgba(100,140,180,0.25)" strokeWidth="0.5"/>
+                    {/* Delivery route tracks (static faint) */}
+                    <path d="M560,160 Q542,148 522,145" stroke="rgba(195,162,104,0.12)" strokeWidth="1" fill="none" strokeDasharray="3,6"/>
+                    <path d="M560,160 Q488,98 400,88" stroke="rgba(195,162,104,0.12)" strokeWidth="1" fill="none" strokeDasharray="3,6"/>
+                    <path d="M560,160 Q392,42 230,100" stroke="rgba(195,162,104,0.12)" strokeWidth="1" fill="none" strokeDasharray="3,6"/>
+                    <path d="M560,160 Q598,163 632,180" stroke="rgba(195,162,104,0.12)" strokeWidth="1" fill="none" strokeDasharray="3,6"/>
+                    <path d="M560,160 Q662,235 730,290" stroke="rgba(195,162,104,0.12)" strokeWidth="1" fill="none" strokeDasharray="3,6"/>
+                    <path d="M560,160 Q522,195 480,210" stroke="rgba(195,162,104,0.12)" strokeWidth="1" fill="none" strokeDasharray="3,6"/>
+                    {/* Animated route — UAE */}
+                    <path d="M560,160 Q542,148 522,145" stroke="rgba(195,162,104,0.75)" strokeWidth="1.5" fill="none" strokeDasharray="6,30">
+                      <animate attributeName="stroke-dashoffset" from="0" to="-36" dur="1.2s" repeatCount="indefinite"/>
+                    </path>
+                    {/* Animated route — UK */}
+                    <path d="M560,160 Q488,98 400,88" stroke="rgba(195,162,104,0.75)" strokeWidth="1.5" fill="none" strokeDasharray="6,34">
+                      <animate attributeName="stroke-dashoffset" from="0" to="-40" dur="2s" repeatCount="indefinite"/>
+                    </path>
+                    {/* Animated route — USA */}
+                    <path d="M560,160 Q392,42 230,100" stroke="rgba(195,162,104,0.75)" strokeWidth="1.5" fill="none" strokeDasharray="6,38">
+                      <animate attributeName="stroke-dashoffset" from="0" to="-44" dur="2.8s" repeatCount="indefinite"/>
+                    </path>
+                    {/* Animated route — SE Asia */}
+                    <path d="M560,160 Q598,163 632,180" stroke="rgba(195,162,104,0.75)" strokeWidth="1.5" fill="none" strokeDasharray="6,30">
+                      <animate attributeName="stroke-dashoffset" from="0" to="-36" dur="1s" repeatCount="indefinite"/>
+                    </path>
+                    {/* Animated route — Australia */}
+                    <path d="M560,160 Q662,235 730,290" stroke="rgba(195,162,104,0.75)" strokeWidth="1.5" fill="none" strokeDasharray="6,34">
+                      <animate attributeName="stroke-dashoffset" from="0" to="-40" dur="2.2s" repeatCount="indefinite"/>
+                    </path>
+                    {/* Animated route — Africa */}
+                    <path d="M560,160 Q522,195 480,210" stroke="rgba(195,162,104,0.75)" strokeWidth="1.5" fill="none" strokeDasharray="6,30">
+                      <animate attributeName="stroke-dashoffset" from="0" to="-36" dur="1.4s" repeatCount="indefinite"/>
+                    </path>
+                    {/* Destination dots */}
+                    <circle cx="522" cy="145" r="3.5" fill="rgba(195,162,104,0.85)">
+                      <animate attributeName="r" values="2.5;5;2.5" dur="2.2s" repeatCount="indefinite" begin="0.3s"/>
+                    </circle>
+                    <circle cx="400" cy="88" r="3.5" fill="rgba(195,162,104,0.85)">
+                      <animate attributeName="r" values="2.5;5;2.5" dur="2.5s" repeatCount="indefinite" begin="0.6s"/>
+                    </circle>
+                    <circle cx="230" cy="100" r="3.5" fill="rgba(195,162,104,0.85)">
+                      <animate attributeName="r" values="2.5;5;2.5" dur="2.8s" repeatCount="indefinite" begin="0.9s"/>
+                    </circle>
+                    <circle cx="632" cy="180" r="3.5" fill="rgba(195,162,104,0.85)">
+                      <animate attributeName="r" values="2.5;5;2.5" dur="2.1s" repeatCount="indefinite" begin="0.2s"/>
+                    </circle>
+                    <circle cx="730" cy="290" r="3.5" fill="rgba(195,162,104,0.85)">
+                      <animate attributeName="r" values="2.5;5;2.5" dur="2.4s" repeatCount="indefinite" begin="0.7s"/>
+                    </circle>
+                    <circle cx="480" cy="210" r="3.5" fill="rgba(195,162,104,0.85)">
+                      <animate attributeName="r" values="2.5;5;2.5" dur="2.3s" repeatCount="indefinite" begin="0.4s"/>
+                    </circle>
+                    {/* Origin — Ahmedabad pulsing rings */}
+                    <circle cx="560" cy="160" r="14" fill="none" stroke="rgba(195,162,104,0.3)" strokeWidth="1">
+                      <animate attributeName="r" values="10;20;10" dur="2.5s" repeatCount="indefinite"/>
+                      <animate attributeName="opacity" values="0.4;0;0.4" dur="2.5s" repeatCount="indefinite"/>
+                    </circle>
+                    <circle cx="560" cy="160" r="8" fill="none" stroke="rgba(195,162,104,0.5)" strokeWidth="1.5">
+                      <animate attributeName="r" values="6;12;6" dur="2.5s" repeatCount="indefinite" begin="0.3s"/>
+                      <animate attributeName="opacity" values="0.6;0;0.6" dur="2.5s" repeatCount="indefinite" begin="0.3s"/>
+                    </circle>
+                    <circle cx="560" cy="160" r="5" fill="rgba(195,162,104,1)"/>
+                    {/* Labels */}
+                    <text x="570" y="156" fontSize="8" fill="rgba(195,162,104,0.9)" fontFamily="system-ui,sans-serif" fontWeight="600">Ahmedabad</text>
+                    <text x="528" y="143" fontSize="6.5" fill="rgba(255,255,255,0.45)" fontFamily="system-ui,sans-serif">UAE</text>
+                    <text x="380" y="84" fontSize="6.5" fill="rgba(255,255,255,0.45)" fontFamily="system-ui,sans-serif">UK</text>
+                    <text x="208" y="97" fontSize="6.5" fill="rgba(255,255,255,0.45)" fontFamily="system-ui,sans-serif">USA</text>
+                    <text x="638" y="176" fontSize="6.5" fill="rgba(255,255,255,0.45)" fontFamily="system-ui,sans-serif">SE Asia</text>
+                    <text x="736" y="288" fontSize="6.5" fill="rgba(255,255,255,0.45)" fontFamily="system-ui,sans-serif">AUS</text>
+                    <text x="488" y="208" fontSize="6.5" fill="rgba(255,255,255,0.45)" fontFamily="system-ui,sans-serif">Africa</text>
+                  </svg>
+                </div>
+              </div>
+            </Reveal>
+            <Reveal delay={120}>
+              <div className="ab-reach__stats">
+                {[
+                  { num: '25+', label: 'Indian States' },
+                  { num: '5+', label: 'Countries' },
+                  { num: '600+', label: 'Clients Served' },
+                  { num: 'Since 2021', label: 'Est. Ahmedabad' },
+                ].map(s => (
+                  <div key={s.label} className="ab-reach__stat">
+                    <span className="ab-reach__stat-num">{s.num}</span>
+                    <span className="ab-reach__stat-label">{s.label}</span>
+                  </div>
+                ))}
+              </div>
+            </Reveal>
+            <Reveal delay={160}>
+              <div className="ab-reach__tags">
+                {['Pan-India Delivery', 'UAE', 'Saudi Arabia', 'Kuwait', 'UK', 'USA', 'Canada', 'Nepal', 'Bangladesh', 'Sri Lanka'].map(t => (
+                  <span key={t} className="ab-reach__tag">{t}</span>
+                ))}
+              </div>
+            </Reveal>
+          </div>
+        </section>
+
+        {/* ── 9. CTA ───────────────────────────────────────────────────── */}
         <section className="ab-cta" aria-labelledby="cta-h2">
           <div className="ab-cta__bg" aria-hidden="true" />
           <div className="container ab-cta__inner">
