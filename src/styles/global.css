@@ -2524,6 +2524,25 @@ a, [role="button"] { touch-action: manipulation; }
     linear-gradient(90deg, rgba(11,21,40,.88) 0%, rgba(11,21,40,.48) 30%, rgba(11,21,40,0) 52%),
     radial-gradient(ellipse 120% 90% at 60% 50%, rgba(0,0,0,0) 55%, rgba(5,12,28,.65) 100%);
 }
+.stage__gujarat {
+  position: absolute; inset: 0; pointer-events: none;
+  display: flex; align-items: center; justify-content: flex-end;
+  padding-right: 2%;
+  mix-blend-mode: screen;
+  opacity: 0.12;
+  z-index: 10;
+}
+.stage__gujarat-svg {
+  width: 54%; max-width: 540px; height: auto; display: block;
+  filter: drop-shadow(0 0 32px rgba(195,162,104,0.35));
+}
+@media (max-width: 860px) {
+  .stage__gujarat { opacity: 0.08; }
+  .stage__gujarat-svg { width: 72%; }
+}
+@media (max-width: 540px) {
+  .stage__gujarat { opacity: 0.07; }
+}
 
 .product-photo {
   position: absolute;

@@ -164,6 +164,23 @@ export function TandoorHero() {
             </div>
           )}
           <div className="stage__vignette" aria-hidden="true" />
+
+          {/* Gujarat state silhouette — decorative geographic identity mark */}
+          <div className="stage__gujarat" aria-hidden="true">
+            <svg viewBox="0 0 380 490" fill="none" xmlns="http://www.w3.org/2000/svg" className="stage__gujarat-svg">
+              <path
+                d="M 350,30 L 230,22 L 148,26 C 108,28 65,42 38,78 C 16,108 12,152 30,188 C 46,218 78,232 98,252 C 78,278 56,308 44,342 C 34,370 44,408 72,430 C 100,452 142,456 168,440 C 192,426 206,402 214,374 L 232,350 C 248,372 258,402 268,430 C 278,456 300,476 328,476 C 356,476 374,456 378,430 L 382,362 C 384,328 374,290 362,256 C 350,222 348,184 356,150 C 364,116 370,72 354,44 Z"
+                stroke="rgba(195,162,104,0.55)"
+                strokeWidth="1.5"
+                strokeLinejoin="round"
+                fill="rgba(195,162,104,0.055)"
+              />
+              {/* Ahmedabad dot */}
+              <circle cx="295" cy="210" r="4" fill="rgba(195,162,104,0.8)" />
+              <circle cx="295" cy="210" r="8" fill="none" stroke="rgba(195,162,104,0.4)" strokeWidth="1" />
+              <text x="302" y="207" fontSize="11" fill="rgba(195,162,104,0.7)" fontFamily="system-ui,sans-serif" fontWeight="600" letterSpacing="0.04em">Ahmedabad</text>
+            </svg>
+          </div>
         </div>
 
         <div className="hero__content">
