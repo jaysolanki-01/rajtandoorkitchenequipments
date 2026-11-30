@@ -44,7 +44,7 @@ export function CommercialKitchenManufacturerPage() {
       <meta property="og:title" content={TITLE} />
       <meta property="og:description" content={DESC} />
       <meta property="og:url" content={PAGE_URL} />
-      <meta property="og:image" content={`${seo.siteUrl}/images/commercial-kitchen.png`} />
+      <meta property="og:image" content={`${seo.siteUrl}/images/commercial-kitchen.webp`} />
       <meta name="twitter:card" content="summary_large_image" />
 
       {/* LocalBusiness structured data */}
@@ -80,7 +80,7 @@ export function CommercialKitchenManufacturerPage() {
         {/* ── HERO ─────────────────────────────────────────────── */}
         <section className="ckm-hero">
           <div className="ckm-hero__bg" aria-hidden="true">
-            <img src="/images/commercial-kitchen.png" alt="" className="ckm-hero__bg-img" />
+            <img src="/images/commercial-kitchen.webp" alt="" className="ckm-hero__bg-img" />
             <div className="ckm-hero__bg-overlay" />
           </div>
           <div className="container ckm-hero__inner">

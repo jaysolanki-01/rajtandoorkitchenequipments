@@ -71,7 +71,7 @@ export function CommercialSection() {
         {/* Kitchen image */}
         <div className="cs__image-wrap" aria-hidden="true">
           <img
-            src="/images/commercial-kitchen.png"
+            src="/images/commercial-kitchen.webp"
             alt=""
             className="cs__image"
             width={1456}
