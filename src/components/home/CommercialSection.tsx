@@ -68,6 +68,19 @@ export function CommercialSection() {
           </p>
         </header>
 
+        {/* Kitchen image */}
+        <div className="cs__image-wrap" aria-hidden="true">
+          <img
+            src="/images/commercial-kitchen.png"
+            alt=""
+            className="cs__image"
+            width={1456}
+            height={816}
+            loading="lazy"
+          />
+          <div className="cs__image-overlay" />
+        </div>
+
         {/* Stats */}
         <dl className="cs__stats">
           {stats.map((s) => (

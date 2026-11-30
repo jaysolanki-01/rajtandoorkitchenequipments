@@ -48,12 +48,12 @@ function CountUp({ to, suffix = '' }: { to: number; suffix?: string }) {
 /* ─── Data ────────────────────────────────────────────────────── */
 
 const INDUSTRIES = [
-  { icon: '🍽️', name: 'Restaurant Chains', count: '120+', desc: 'From single outlets to 50‑location chains needing consistent equipment across every site.' },
-  { icon: '🏨', name: 'Hotel Groups', count: '80+', desc: 'Five‑star banquet kitchens to boutique property setups, custom‑built for hospitality specs.' },
-  { icon: '📦', name: 'Cloud Kitchens', count: '90+', desc: 'High‑volume delivery-first kitchens where reliability and throughput are everything.' },
-  { icon: '🎪', name: 'Catering Services', count: '150+', desc: 'Portable and fixed installations for events, weddings, and corporate catering.' },
-  { icon: '🏫', name: 'Institutions', count: '60+', desc: 'Schools, hospitals, and college canteens with demanding volume requirements.' },
-  { icon: '⚡', name: 'QSR Brands', count: '40+', desc: 'Quick service restaurants with standardised equipment across multiple locations.' },
+  { icon: 'M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3zm0 0v7', name: 'Restaurant Chains', count: '120+', desc: 'From single outlets to 50‑location chains needing consistent equipment across every site.' },
+  { icon: 'M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18zM6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2M10 6h4M10 10h4M10 14h4M10 18h4', name: 'Hotel Groups', count: '80+', desc: 'Five‑star banquet kitchens to boutique property setups, custom‑built for hospitality specs.' },
+  { icon: 'M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9z', name: 'Cloud Kitchens', count: '90+', desc: 'High‑volume delivery-first kitchens where reliability and throughput are everything.' },
+  { icon: 'M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75', name: 'Catering Services', count: '150+', desc: 'Portable and fixed installations for events, weddings, and corporate catering.' },
+  { icon: 'M3 22h18M6 18V9M10 18V9M14 18V9M18 18V9M12 2 2 7h20z', name: 'Institutions', count: '60+', desc: 'Schools, hospitals, and college canteens with demanding volume requirements.' },
+  { icon: 'M13 2 3 14h9l-1 8 10-12h-9l1-8z', name: 'QSR Brands', count: '40+', desc: 'Quick service restaurants with standardised equipment across multiple locations.' },
 ];
 
 const PROCESS = [
@@ -64,12 +64,12 @@ const PROCESS = [
 ];
 
 const BENEFITS = [
-  { tag: 'Pricing', icon: '💰', title: 'Volume Discounts', desc: 'Save up to 30% on orders of 5+ units. Dedicated pricing tiers for chains and large groups.', wide: true },
-  { tag: 'Support', icon: '👤', title: 'Dedicated Manager', desc: 'One point of contact from first enquiry through after-sales service.' },
-  { tag: 'Build', icon: '🔧', title: 'Custom Fabrication', desc: 'Non-standard sizes, materials, or configurations made to your exact spec.' },
-  { tag: 'Logistics', icon: '🚚', title: 'Pan-India Delivery', desc: 'Installed and commissioned in all major cities and tier-2 towns.' },
-  { tag: 'Quality', icon: '🛡️', title: '2-Year Warranty', desc: 'Full parts-and-labour warranty on all commercial equipment.' },
-  { tag: 'Speed', icon: '⚡', title: 'Fast Turnaround', desc: 'Emergency orders fulfilled in 7 business days on stocked products.', wide: true },
+  { tag: 'Pricing', icon: 'M12 2H2v10l9.29 9.29c.94.94 2.48.94 3.42 0l6.58-6.58c.94-.94.94-2.48 0-3.42L12 2zM7 7h.01', title: 'Volume Discounts', desc: 'Save up to 30% on orders of 5+ units. Dedicated pricing tiers for chains and large groups.', wide: true },
+  { tag: 'Support', icon: 'M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z', title: 'Dedicated Manager', desc: 'One point of contact from first enquiry through after-sales service.' },
+  { tag: 'Build', icon: 'M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z', title: 'Custom Fabrication', desc: 'Non-standard sizes, materials, or configurations made to your exact spec.' },
+  { tag: 'Logistics', icon: 'M5 17H3a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v3M9 17h8m4 0h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62l-3.48-4.35A1 1 0 0 0 19.52 8H15M9 17a2 2 0 1 0 4 0 2 2 0 0 0-4 0M19 17a2 2 0 1 0 4 0 2 2 0 0 0-4 0', title: 'Pan-India Delivery', desc: 'Installed and commissioned in all major cities and tier-2 towns.' },
+  { tag: 'Quality', icon: 'M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10zM9 12l2 2 4-4', title: '2-Year Warranty', desc: 'Full parts-and-labour warranty on all commercial equipment.' },
+  { tag: 'Speed', icon: 'M13 2 3 14h9l-1 8 10-12h-9l1-8z', title: 'Fast Turnaround', desc: 'Emergency orders fulfilled in 7 business days on stocked products.', wide: true },
 ];
 
 const TESTIMONIALS = [
@@ -185,7 +185,11 @@ export function B2BPage() {
               {BENEFITS.map((b, i) => (
                 <div key={i} className={`b2b-bento__card${b.wide ? ' b2b-bento__card--wide' : ''}`} style={{ animationDelay: `${i * 0.08}s` }}>
                   <span className="b2b-bento__tag">{b.tag}</span>
-                  <div className="b2b-bento__icon" aria-hidden="true">{b.icon}</div>
+                  <div className="b2b-bento__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" width="28" height="28">
+                      <path d={b.icon}/>
+                    </svg>
+                  </div>
                   <h3 className="b2b-bento__title">{b.title}</h3>
                   <p className="b2b-bento__desc">{b.desc}</p>
                   <div className="b2b-bento__glow" aria-hidden="true" />
@@ -205,7 +209,11 @@ export function B2BPage() {
             <div className={`b2b-industries${indReveal.vis ? ' b2b-vis' : ''}`}>
               {INDUSTRIES.map((ind, i) => (
                 <div key={i} className="b2b-ind-card" style={{ animationDelay: `${i * 0.07}s` }}>
-                  <div className="b2b-ind-card__icon" aria-hidden="true">{ind.icon}</div>
+                  <div className="b2b-ind-card__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" width="30" height="30">
+                      <path d={ind.icon}/>
+                    </svg>
+                  </div>
                   <div className="b2b-ind-card__count">{ind.count}</div>
                   <h3 className="b2b-ind-card__name">{ind.name}</h3>
                   <p className="b2b-ind-card__desc">{ind.desc}</p>
@@ -567,7 +575,7 @@ const B2B_CSS = `
   text-transform: uppercase; color: var(--b2b-gold);
   display: block; margin-bottom: 1rem;
 }
-.b2b-bento__icon { font-size: 2rem; margin-bottom: 0.9rem; display: block; }
+.b2b-bento__icon { width: 2rem; height: 2rem; margin-bottom: 0.9rem; display: flex; align-items: center; color: var(--rt-gold); }
 .b2b-bento__title {
   font-size: 1.15rem; font-weight: 800; margin: 0 0 0.6rem; letter-spacing: -0.01em;
 }
@@ -600,7 +608,7 @@ const B2B_CSS = `
 }
 .b2b-ind-card:hover .b2b-ind-card__bar { width: 60%; }
 
-.b2b-ind-card__icon { font-size: 2.2rem; display: block; margin-bottom: 0.8rem; }
+.b2b-ind-card__icon { width: 2.2rem; height: 2.2rem; display: flex; align-items: center; margin-bottom: 0.8rem; color: var(--rt-gold); }
 .b2b-ind-card__count {
   font-size: 1.9rem; font-weight: 900; color: var(--b2b-gold);
   letter-spacing: -0.03em; line-height: 1; margin-bottom: 0.4rem;

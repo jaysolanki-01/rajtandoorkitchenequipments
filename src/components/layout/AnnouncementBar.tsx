@@ -4,22 +4,22 @@ import Link from 'next/link';
 
 const MESSAGES = [
   {
-    icon: '🔥',
+    icon: 'M5 17H3a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v3M9 17h8m4 0h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62l-3.48-4.35A1 1 0 0 0 19.52 8H15M9 17a2 2 0 1 0 4 0 2 2 0 0 0-4 0M19 17a2 2 0 1 0 4 0 2 2 0 0 0-4 0',
     text: 'Free pan-India delivery on orders above ₹15,000',
     cta: { label: 'Shop Now', href: '/shop' },
   },
   {
-    icon: '⚡',
+    icon: 'M13 2 3 14h9l-1 8 10-12h-9l1-8z',
     text: 'Commercial kitchen setup? Get priority support & bulk pricing.',
     cta: { label: 'Request a Quote', href: '/contact?type=quote' },
   },
   {
-    icon: '🏆',
+    icon: 'M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22M18 2H6v7a6 6 0 0 0 12 0V2z',
     text: 'Trusted by 500+ restaurants across India',
     cta: { label: 'Explore Range', href: '/shop' },
   },
   {
-    icon: '✨',
+    icon: 'M22 11.08V12a10 10 0 1 1-5.93-9.14M22 4 12 14.01l-3-3',
     text: 'ISI certified tandoors, built for demanding commercial kitchens',
     cta: { label: 'View Products', href: '/shop' },
   },
@@ -74,7 +74,11 @@ export function AnnouncementBar() {
       <span className="ann-bar__shimmer" aria-hidden="true" />
 
       <div className={`ann-bar__content${visible ? ' ann-bar__content--visible' : ''}`}>
-        <span className="ann-bar__icon" aria-hidden="true">{msg.icon}</span>
+        <span className="ann-bar__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" width="16" height="16">
+            <path d={msg.icon}/>
+          </svg>
+        </span>
         <p className="ann-bar__text">{msg.text}</p>
         <Link href={msg.cta.href} className="ann-bar__cta">
           {msg.cta.label}
