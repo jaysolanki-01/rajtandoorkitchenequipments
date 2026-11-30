@@ -1,6 +1,8 @@
 'use client';
+import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { BLOG_POSTS, getPostBySlug } from '../config/blogContent';
+import { fetchPostBySlug, fetchPublishedPosts, type PublicBlogPost } from '../lib/supabase/db';
 
 const CAT_COLORS: Record<string, string> = {
   'Tips & Care':   '#16a34a',
@@ -11,8 +13,21 @@ const CAT_COLORS: Record<string, string> = {
   'Business Tips': '#0f766e',
 };
 
+function staticToPublic(p: ReturnType<typeof getPostBySlug>): PublicBlogPost | null {
+  if (!p) return null;
+  return { id: p.slug, slug: p.slug, title: p.title, excerpt: p.excerpt, category: p.category, date: p.date, readTime: p.readTime, image: p.image, body: p.body };
+}
+
 export function BlogPostPage({ slug }: { slug: string }) {
-  const post = getPostBySlug(slug);
+  const [post, setPost] = useState<PublicBlogPost | null>(() => staticToPublic(getPostBySlug(slug)));
+  const [allPosts, setAllPosts] = useState<PublicBlogPost[]>(
+    BLOG_POSTS.map(p => ({ id: p.slug, slug: p.slug, title: p.title, excerpt: p.excerpt, category: p.category, date: p.date, readTime: p.readTime, image: p.image, body: p.body }))
+  );
+
+  useEffect(() => {
+    fetchPostBySlug(slug).then(p => { if (p) setPost(p); }).catch(() => {});
+    fetchPublishedPosts().then(all => { if (all.length > 0) setAllPosts(all); }).catch(() => {});
+  }, [slug]);
 
   if (!post) {
     return (
@@ -25,9 +40,9 @@ export function BlogPostPage({ slug }: { slug: string }) {
     );
   }
 
-  const related = BLOG_POSTS.filter(p => p.slug !== post.slug && p.category === post.category).slice(0, 2);
+  const related = allPosts.filter(p => p.slug !== post.slug && p.category === post.category).slice(0, 2);
   const others  = related.length < 2
-    ? [...related, ...BLOG_POSTS.filter(p => p.slug !== post.slug && p.category !== post.category)].slice(0, 2)
+    ? [...related, ...allPosts.filter(p => p.slug !== post.slug && p.category !== post.category)].slice(0, 2)
     : related;
 
   return (
