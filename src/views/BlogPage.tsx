@@ -2,7 +2,8 @@
 import { useState, useRef, useEffect } from 'react';
 import Link from 'next/link';
 import { seo } from '../config/site';
-import { BLOG_POSTS as POSTS } from '../config/blogContent';
+import { BLOG_POSTS as STATIC_POSTS } from '../config/blogContent';
+import { fetchPublishedPosts, type PublicBlogPost } from '../lib/supabase/db';
 
 const CAT_COLORS: Record<string, string> = {
   'Tips & Care':   '#16a34a',
@@ -13,7 +14,12 @@ const CAT_COLORS: Record<string, string> = {
   'Business Tips': '#0f766e',
 };
 
-const ALL_CATS = ['All', ...Array.from(new Set(POSTS.map(p => p.category)))];
+// Convert static BlogPost shape to PublicBlogPost for uniform rendering
+const STATIC: PublicBlogPost[] = STATIC_POSTS.map(p => ({
+  id: p.slug, slug: p.slug, title: p.title, excerpt: p.excerpt,
+  category: p.category, date: p.date, readTime: p.readTime,
+  image: p.image, body: p.body,
+}));
 
 function ClockIcon() {
   return (
@@ -32,9 +38,14 @@ function ArrowIcon() {
 }
 
 export function BlogPage() {
+  const [posts, setPosts]         = useState<PublicBlogPost[]>(STATIC);
   const [active, setActive]       = useState('All');
   const [filterStuck, setStuck]   = useState(false);
   const filterRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    fetchPublishedPosts().then(data => { if (data.length > 0) setPosts(data); }).catch(() => {});
+  }, []);
 
   useEffect(() => {
     const el = filterRef.current;
@@ -47,11 +58,12 @@ export function BlogPage() {
     return () => obs.disconnect();
   }, []);
 
-  const visible = active === 'All' ? POSTS : POSTS.filter(p => p.category === active);
+  const allCats = ['All', ...Array.from(new Set(posts.map(p => p.category)))];
+  const visible = active === 'All' ? posts : posts.filter(p => p.category === active);
   const [featured, ...rest] = visible;
 
   const catCount = (cat: string) =>
-    cat === 'All' ? POSTS.length : POSTS.filter(p => p.category === cat).length;
+    cat === 'All' ? posts.length : posts.filter(p => p.category === cat).length;
 
   return (
     <>
@@ -71,7 +83,7 @@ export function BlogPage() {
             <div className="blg-hero__copy">
               <span className="blg-hero__kicker">
                 <span className="blg-hero__kicker-dot" aria-hidden="true" />
-                {POSTS.length} Articles Published
+                {posts.length} Articles Published
               </span>
               <h1 className="blg-hero__h1">
                 Kitchen &amp; Tandoor<br />
@@ -83,7 +95,7 @@ export function BlogPage() {
               </p>
             </div>
             <div className="blg-hero__topics" aria-label="Topics">
-              {ALL_CATS.filter(c => c !== 'All').map(cat => (
+              {allCats.filter(c => c !== 'All').map(cat => (
                 <button
                   key={cat}
                   className="blg-hero__topic"
@@ -104,7 +116,7 @@ export function BlogPage() {
           className={`blg-filter-wrap${filterStuck ? ' blg-filter-wrap--stuck' : ''}`}
         >
           <div className="container blg-filter" role="group" aria-label="Filter by category">
-            {ALL_CATS.map(cat => (
+            {allCats.map(cat => (
               <button
                 key={cat}
                 className={`blg-filter__btn${active === cat ? ' blg-filter__btn--on' : ''}`}

@@ -266,6 +266,64 @@ export async function deleteUserAddress(id: string): Promise<void> {
   if (error) throw new Error(error.message);
 }
 
+// ── Public blog posts ─────────────────────────────────────────────────────────
+
+export type PublicBlogPost = {
+  id: string;
+  slug: string;
+  title: string;
+  excerpt: string;
+  category: string;
+  date: string;
+  readTime: string;
+  image: string;
+  body: Array<{
+    type: 'p' | 'h2' | 'h3' | 'ul' | 'ol' | 'tip' | 'img';
+    text?: string;
+    items?: string[];
+    src?: string;
+    alt?: string;
+    caption?: string;
+  }>;
+};
+
+function rowToPost(row: Record<string, unknown>): PublicBlogPost {
+  return {
+    id:       row.id as string,
+    slug:     row.slug as string,
+    title:    row.title as string,
+    excerpt:  row.excerpt as string,
+    category: row.category as string,
+    date:     row.date as string,
+    readTime: row.read_time as string,
+    image:    row.image as string,
+    body:     (row.body as PublicBlogPost['body']) ?? [],
+  };
+}
+
+export async function fetchPublishedPosts(): Promise<PublicBlogPost[]> {
+  const sb = getClient();
+  const { data, error } = await sb
+    .from('blog_posts')
+    .select('id, slug, title, excerpt, category, date, read_time, image, body')
+    .eq('published', true)
+    .order('created_at', { ascending: false });
+  if (error || !data?.length) return [];
+  return data.map(r => rowToPost(r as Record<string, unknown>));
+}
+
+export async function fetchPostBySlug(slug: string): Promise<PublicBlogPost | null> {
+  const sb = getClient();
+  const { data, error } = await sb
+    .from('blog_posts')
+    .select('id, slug, title, excerpt, category, date, read_time, image, body')
+    .eq('slug', slug)
+    .eq('published', true)
+    .single();
+  if (error || !data) return null;
+  return rowToPost(data as Record<string, unknown>);
+}
+
 // ── Public categories ────────────────────────────────────────────────────────
 
 export type PublicCategory = {
