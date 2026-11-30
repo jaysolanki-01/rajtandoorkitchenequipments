@@ -354,6 +354,15 @@ export function BlogPostPage({ slug }: { slug: string }) {
           font-size: 0.83rem; color: rgba(255,255,255,0.45);
           line-height: 1.65; margin: 0 0 1.25rem;
         }
+        .bpa-sidebar__cta .btn--outline {
+          color: rgba(255,255,255,0.75);
+          border-color: rgba(255,255,255,0.2);
+        }
+        .bpa-sidebar__cta .btn--outline:hover {
+          color: #fff;
+          border-color: rgba(255,255,255,0.45);
+          background: rgba(255,255,255,0.06);
+        }
         .bpa-sidebar__related {
           background: var(--rt-bg);
           border: 1px solid var(--rt-border);
