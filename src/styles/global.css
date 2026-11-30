@@ -8689,41 +8689,42 @@ table { max-width: 100%; }
   line-height: 1.65;
 }
 
-.tmn__grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.25rem;
-  padding: 0 2rem;
-  max-width: 1200px;
-  margin: 0 auto;
-  /* fade top and bottom so cards dissolve cleanly */
-  mask-image: linear-gradient(to bottom, transparent 0%, #000 12%, #000 88%, transparent 100%);
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 12%, #000 88%, transparent 100%);
-  height: 560px;
-  overflow: hidden;
-}
-
-.tmn-col-wrap {
-  overflow: hidden;
-  height: 100%;
-}
-.tmn-col {
+.tmn__marquee-wrap {
   display: flex;
   flex-direction: column;
   gap: 1.1rem;
-}
-.tmn-col--up {
-  animation: tmn-scroll-up 28s linear infinite;
-}
-.tmn-col--down {
-  animation: tmn-scroll-down 32s linear infinite;
-}
-.tmn-col--up:hover,
-.tmn-col--down:hover {
-  animation-play-state: paused;
+  /* fade left and right so cards dissolve cleanly */
+  mask-image: linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%);
+  overflow: hidden;
 }
 
-/* review card — 3D depth via shadows + shine (no rotate overflow) */
+.tmn-marquee-row {
+  overflow: hidden;
+}
+.tmn-marquee-track {
+  display: flex;
+  gap: 1.1rem;
+  width: max-content;
+  animation: tmn-slide-left 40s linear infinite;
+}
+.tmn-marquee-track--reverse {
+  animation: tmn-slide-right 44s linear infinite;
+}
+.tmn-marquee-track:hover,
+.tmn-marquee-track--reverse:hover {
+  animation-play-state: paused;
+}
+@keyframes tmn-slide-left {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+@keyframes tmn-slide-right {
+  0%   { transform: translateX(-50%); }
+  100% { transform: translateX(0); }
+}
+
+/* review card — 3D depth via shadows + shine */
 .tmn-card {
   background: linear-gradient(160deg, #ffffff 0%, #f4f1ec 100%);
   border-radius: 16px;
@@ -8732,6 +8733,7 @@ table { max-width: 100%; }
   flex-direction: column;
   gap: 0.75rem;
   flex-shrink: 0;
+  width: 320px;
   position: relative;
   /* deep directional shadow stack = physical depth */
   box-shadow:
@@ -8822,23 +8824,16 @@ table { max-width: 100%; }
   color: #7a6e62;
 }
 
-/* mobile: 2-column, shorter container */
 @media (max-width: 768px) {
   .tmn { padding: 3.5rem 0 3.5rem; }
-  .tmn__grid {
-    grid-template-columns: repeat(2, 1fr);
-    height: 440px;
-    padding: 0 1rem;
-    gap: 0.75rem;
-  }
-  .tmn-col-wrap:last-child { display: none; }
   .tmn__sub { font-size: 0.9rem; padding: 0 1rem; }
-  .tmn-card { padding: 1rem 1.1rem; gap: 0.6rem; }
+  .tmn-card { width: 270px; padding: 1rem 1.1rem; gap: 0.6rem; }
   .tmn-card__text { font-size: 0.82rem; }
+  .tmn__marquee-wrap { gap: 0.85rem; }
+  .tmn-marquee-track { gap: 0.85rem; }
 }
 @media (max-width: 420px) {
-  .tmn__grid { grid-template-columns: 1fr; height: 400px; }
-  .tmn-col-wrap:nth-child(2) { display: none; }
+  .tmn-card { width: 230px; }
 }
 
 /* ── Shop Filter Bar ────────────────────────────────────────────────────────── */
