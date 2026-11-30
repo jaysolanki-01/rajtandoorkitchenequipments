@@ -174,6 +174,239 @@ function Reveal({ children, delay = 0, className = '' }: { children: React.React
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
+   GLOBE
+   ═══════════════════════════════════════════════════════════════════════════ */
+function ReachGlobe() {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const W = 920, H = 460;
+    canvas.width = W * dpr; canvas.height = H * dpr;
+    const ctx = canvas.getContext('2d')!;
+    ctx.scale(dpr, dpr);
+
+    const R = 196, cx = W * 0.515, cy = H / 2;
+    const LON0 = 72 * Math.PI / 180, LAT0 = 20 * Math.PI / 180;
+
+    function proj(lon: number, lat: number): [number, number] | null {
+      const l = lon * Math.PI / 180, p = lat * Math.PI / 180;
+      const dot = Math.sin(LAT0) * Math.sin(p) + Math.cos(LAT0) * Math.cos(p) * Math.cos(l - LON0);
+      if (dot < 0) return null;
+      const x = R * Math.cos(p) * Math.sin(l - LON0);
+      const y = -R * (Math.cos(LAT0) * Math.sin(p) - Math.sin(LAT0) * Math.cos(p) * Math.cos(l - LON0));
+      return [cx + x, cy + y];
+    }
+
+    function drawPoly(coords: [number, number][], fill: string, stroke?: string, sw = 0.6) {
+      const pts: [number, number][] = [];
+      for (const [lon, lat] of coords) {
+        const p = proj(lon, lat);
+        if (p) pts.push(p);
+      }
+      if (pts.length < 3) return;
+      ctx.beginPath();
+      ctx.moveTo(pts[0][0], pts[0][1]);
+      for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]);
+      ctx.closePath();
+      ctx.fillStyle = fill; ctx.fill();
+      if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = sw; ctx.stroke(); }
+    }
+
+    function gcPts(lon1: number, lat1: number, lon2: number, lat2: number, n = 60): [number, number][] {
+      const toR = (d: number) => d * Math.PI / 180;
+      const p1 = toR(lat1), l1 = toR(lon1), p2 = toR(lat2), l2 = toR(lon2);
+      const x1 = Math.cos(p1)*Math.cos(l1), y1 = Math.cos(p1)*Math.sin(l1), z1 = Math.sin(p1);
+      const x2 = Math.cos(p2)*Math.cos(l2), y2 = Math.cos(p2)*Math.sin(l2), z2 = Math.sin(p2);
+      const angle = Math.acos(Math.max(-1, Math.min(1, x1*x2+y1*y2+z1*z2)));
+      const result: [number, number][] = [];
+      for (let i = 0; i <= n; i++) {
+        const t = i / n;
+        const s = angle === 0 ? 0 : Math.sin(angle);
+        const a = s === 0 ? 1 - t : Math.sin((1-t)*angle)/s;
+        const b = s === 0 ? t : Math.sin(t*angle)/s;
+        const x = a*x1+b*x2, y = a*y1+b*y2, z = a*z1+b*z2;
+        const lat = Math.atan2(z, Math.sqrt(x*x+y*y)) * 180/Math.PI;
+        const lon = Math.atan2(y, x) * 180/Math.PI;
+        const pp = proj(lon, lat);
+        if (pp) result.push(pp);
+      }
+      return result;
+    }
+
+    const LAND = 'rgba(90,120,160,0.18)';
+    const LAND_S = 'rgba(100,140,180,0.3)';
+    const INDIA_F = 'rgba(195,162,104,0.22)';
+    const INDIA_S = 'rgba(195,162,104,0.6)';
+
+    const AFRICA: [number,number][] = [[-5,36],[12,37],[25,37],[37,30],[42,22],[44,12],[43,0],[40,-5],[35,-12],[28,-20],[20,-35],[14,-35],[10,-28],[8,-5],[2,5],[-2,4],[-8,4],[-16,10],[-18,14],[-16,20],[-12,24],[-8,28],[-5,32]];
+    const EUROPE: [number,number][] = [[-10,36],[0,37],[10,38],[20,38],[30,46],[38,47],[28,56],[18,60],[8,58],[-2,56],[-6,50],[-8,44],[-5,40]];
+    const ARABIA: [number,number][] = [[37,22],[43,16],[50,12],[58,20],[60,22],[56,26],[50,30],[43,30],[38,26]];
+    const ASIA: [number,number][] = [[26,38],[38,47],[48,47],[60,48],[70,53],[90,55],[110,54],[128,52],[135,46],[138,36],[130,30],[126,22],[118,20],[110,18],[102,10],[100,2],[104,-6],[110,-8],[115,-4],[120,8],[124,16],[128,24],[130,30],[120,38],[108,50],[90,55],[70,53],[60,48],[50,44],[38,47]];
+    const INDIA: [number,number][] = [[68,23],[72,34],[76,34],[80,32],[84,28],[88,26],[92,22],[88,18],[82,14],[78,10],[76,8],[80,10],[76,8],[72,8],[68,22],[66,24],[68,23]];
+    const AUS: [number,number][] = [[114,-22],[120,-20],[128,-14],[134,-12],[138,-12],[136,-16],[130,-12],[124,-16],[118,-20],[114,-22],[112,-26],[114,-32],[120,-34],[126,-34],[134,-36],[140,-38],[148,-38],[152,-28],[152,-24],[148,-20],[142,-10],[136,-14],[130,-12],[124,-16],[118,-20],[114,-22]];
+    const SE_ASIA: [number,number][] = [[100,10],[104,2],[108,-6],[115,-8],[120,-4],[118,4],[112,8],[106,16],[100,20],[96,16],[98,10]];
+    const E_AFRICA: [number,number][] = [[36,-5],[40,-2],[44,8],[42,12],[38,16],[36,10],[34,2],[34,-6],[36,-10],[36,-5]];
+
+    const ROUTES = [
+      { lon: 55, lat: 25 },
+      { lon: -0.1, lat: 51.5 },
+      { lon: 102, lat: 15 },
+      { lon: 134, lat: -26 },
+      { lon: 38, lat: -1 },
+    ];
+    const LABELS: { lon: number; lat: number; text: string }[] = [
+      { lon: 55, lat: 25, text: 'UAE' },
+      { lon: -0.1, lat: 51.5, text: 'UK' },
+      { lon: 106, lat: 14, text: 'SE Asia' },
+      { lon: 136, lat: -24, text: 'AUS' },
+      { lon: 40, lat: -2, text: 'Africa' },
+    ];
+    const ORIGIN = { lon: 72.6, lat: 23.0 };
+
+    let frame = 0, rafId: number;
+
+    function draw(fr: number) {
+      ctx.clearRect(0, 0, W, H);
+
+      // atmosphere
+      const atm = ctx.createRadialGradient(cx, cy, R * 0.9, cx, cy, R * 1.18);
+      atm.addColorStop(0, 'rgba(80,120,200,0.14)');
+      atm.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = atm; ctx.beginPath(); ctx.arc(cx, cy, R * 1.18, 0, Math.PI * 2); ctx.fill();
+
+      // ocean
+      const ocean = ctx.createRadialGradient(cx - R*0.25, cy - R*0.3, 0, cx, cy, R);
+      ocean.addColorStop(0, '#1a2a4a');
+      ocean.addColorStop(0.6, '#0f1a30');
+      ocean.addColorStop(1, '#06101e');
+      ctx.save();
+      ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.clip();
+      ctx.fillStyle = ocean; ctx.fillRect(cx-R, cy-R, R*2, R*2);
+
+      // graticule
+      ctx.strokeStyle = 'rgba(255,255,255,0.03)'; ctx.lineWidth = 0.5;
+      for (let lat = -60; lat <= 60; lat += 30) {
+        const pts: [number,number][] = [];
+        for (let lon = -180; lon <= 180; lon += 2) { const p = proj(lon, lat); if (p) pts.push(p); }
+        if (pts.length > 1) { ctx.beginPath(); ctx.moveTo(pts[0][0],pts[0][1]); for (let i=1;i<pts.length;i++) ctx.lineTo(pts[i][0],pts[i][1]); ctx.stroke(); }
+      }
+      for (let lon = -150; lon <= 180; lon += 30) {
+        const pts: [number,number][] = [];
+        for (let lat = -80; lat <= 80; lat += 2) { const p = proj(lon, lat); if (p) pts.push(p); }
+        if (pts.length > 1) { ctx.beginPath(); ctx.moveTo(pts[0][0],pts[0][1]); for (let i=1;i<pts.length;i++) ctx.lineTo(pts[i][0],pts[i][1]); ctx.stroke(); }
+      }
+
+      // continents
+      drawPoly(AFRICA, LAND, LAND_S);
+      drawPoly(EUROPE, LAND, LAND_S);
+      drawPoly(ARABIA, LAND, LAND_S);
+      drawPoly(ASIA, LAND, LAND_S, 0.4);
+      drawPoly(SE_ASIA, LAND, LAND_S);
+      drawPoly(E_AFRICA, LAND, LAND_S, 0.4);
+      drawPoly(AUS, LAND, LAND_S);
+      drawPoly(INDIA, INDIA_F, INDIA_S, 1);
+
+      // routes
+      for (const dest of ROUTES) {
+        const pts = gcPts(ORIGIN.lon, ORIGIN.lat, dest.lon, dest.lat);
+        if (pts.length < 2) continue;
+        // faint base
+        ctx.beginPath(); ctx.moveTo(pts[0][0],pts[0][1]);
+        for (let i=1;i<pts.length;i++) ctx.lineTo(pts[i][0],pts[i][1]);
+        ctx.strokeStyle = 'rgba(195,162,104,0.12)'; ctx.lineWidth = 1; ctx.setLineDash([]); ctx.stroke();
+        // animated dash
+        const totalLen = pts.length;
+        const dashLen = Math.floor(totalLen * 0.12);
+        const offset = fr % totalLen;
+        ctx.beginPath();
+        for (let k = 0; k < dashLen; k++) {
+          const idx = (offset + k) % totalLen;
+          if (k === 0) ctx.moveTo(pts[idx][0], pts[idx][1]);
+          else ctx.lineTo(pts[idx][0], pts[idx][1]);
+        }
+        ctx.strokeStyle = 'rgba(195,162,104,0.85)'; ctx.lineWidth = 1.5; ctx.stroke();
+        ctx.setLineDash([]);
+
+        // destination dot
+        const dp = proj(dest.lon, dest.lat);
+        if (dp) {
+          const pulse = 2.5 + 1.5 * Math.sin(fr * 0.06 + dest.lon);
+          ctx.beginPath(); ctx.arc(dp[0], dp[1], pulse, 0, Math.PI*2);
+          ctx.fillStyle = 'rgba(195,162,104,0.9)'; ctx.fill();
+          ctx.beginPath(); ctx.arc(dp[0], dp[1], pulse + 3 + 2*Math.sin(fr*0.05), 0, Math.PI*2);
+          ctx.strokeStyle = 'rgba(195,162,104,0.3)'; ctx.lineWidth = 0.8; ctx.stroke();
+        }
+      }
+
+      // origin dot + rings
+      const op = proj(ORIGIN.lon, ORIGIN.lat);
+      if (op) {
+        for (let ring = 0; ring < 2; ring++) {
+          const r = 10 + ring * 7 + 8 * Math.sin(fr * 0.07 + ring * 1.2);
+          const alpha = 0.4 * Math.abs(Math.sin(fr * 0.07 + ring * 1.2));
+          ctx.beginPath(); ctx.arc(op[0], op[1], r, 0, Math.PI*2);
+          ctx.strokeStyle = `rgba(195,162,104,${alpha})`; ctx.lineWidth = 1; ctx.stroke();
+        }
+        ctx.beginPath(); ctx.arc(op[0], op[1], 5, 0, Math.PI*2);
+        ctx.fillStyle = '#c3a268'; ctx.fill();
+        ctx.beginPath(); ctx.arc(op[0], op[1], 3, 0, Math.PI*2);
+        ctx.fillStyle = '#fff'; ctx.fill();
+      }
+
+      ctx.restore();
+
+      // edge shadow for 3D depth
+      const edge = ctx.createRadialGradient(cx, cy, R * 0.72, cx, cy, R);
+      edge.addColorStop(0, 'rgba(0,0,0,0)');
+      edge.addColorStop(1, 'rgba(0,0,0,0.65)');
+      ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI*2); ctx.clip();
+      ctx.fillStyle = edge; ctx.fillRect(cx-R, cy-R, R*2, R*2);
+      ctx.restore();
+
+      // specular highlight
+      const spec = ctx.createRadialGradient(cx - R*0.35, cy - R*0.4, 0, cx - R*0.2, cy - R*0.25, R*0.65);
+      spec.addColorStop(0, 'rgba(255,255,255,0.09)');
+      spec.addColorStop(0.4, 'rgba(255,255,255,0.03)');
+      spec.addColorStop(1, 'rgba(255,255,255,0)');
+      ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI*2); ctx.clip();
+      ctx.fillStyle = spec; ctx.fillRect(cx-R, cy-R, R*2, R*2);
+      ctx.restore();
+
+      // labels
+      ctx.font = '600 9px system-ui,sans-serif';
+      ctx.textBaseline = 'middle';
+      for (const lb of LABELS) {
+        const p = proj(lb.lon, lb.lat);
+        if (p) {
+          ctx.fillStyle = 'rgba(255,255,255,0.5)';
+          ctx.fillText(lb.text, p[0] + 7, p[1]);
+        }
+      }
+      if (op) {
+        ctx.font = '700 9px system-ui,sans-serif';
+        ctx.fillStyle = 'rgba(195,162,104,0.95)';
+        ctx.fillText('Ahmedabad', op[0] + 8, op[1] - 2);
+      }
+    }
+
+    function animate() { frame++; draw(frame); rafId = requestAnimationFrame(animate); }
+    animate();
+    return () => cancelAnimationFrame(rafId);
+  }, []);
+
+  return (
+    <canvas
+      ref={canvasRef}
+      style={{ width: '100%', maxWidth: '920px', display: 'block', margin: '0 auto', aspectRatio: '2/1' }}
+      aria-hidden="true"
+    />
+  );
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
    PAGE
    ═══════════════════════════════════════════════════════════════════════════ */
 export function AboutPage() {
@@ -304,7 +537,11 @@ export function AboutPage() {
               <div className="ab-story__img-wrap">
                 <img src="/images/raj-tandoor-product.webp" alt="Raj Tandoor stainless steel commercial tandoor" className="ab-story__img" width={560} height={560} loading="lazy" />
                 <div className="ab-story__img-badge">
-                  <span>🔥</span>
+                  <span aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" width="18" height="18">
+                      <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>
+                    </svg>
+                  </span>
                   <span>Commercial<br />Grade</span>
                 </div>
               </div>
@@ -625,112 +862,7 @@ export function AboutPage() {
             <Reveal delay={80}>
               <div className="ab-reach__globe-wrap">
                 <div className="ab-reach__globe-inner">
-                  <svg className="ab-reach__map" viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                    <defs>
-                      <radialGradient id="earthGlow" cx="68%" cy="43%" r="50%">
-                        <stop offset="0%" stopColor="rgba(195,162,104,0.1)"/>
-                        <stop offset="100%" stopColor="rgba(0,0,0,0)"/>
-                      </radialGradient>
-                    </defs>
-                    <rect width="800" height="400" fill="url(#earthGlow)"/>
-                    {/* Graticule lines */}
-                    {[80,130,200,270,340].map(y => (
-                      <line key={y} x1="0" y1={y} x2="800" y2={y} stroke="rgba(255,255,255,0.03)" strokeWidth="0.5"/>
-                    ))}
-                    {[133,267,400,533,667].map(x => (
-                      <line key={x} x1={x} y1="0" x2={x} y2="400" stroke="rgba(255,255,255,0.03)" strokeWidth="0.5"/>
-                    ))}
-                    {/* Greenland */}
-                    <path d="M252,36 L298,28 L336,38 L342,54 L325,67 L290,70 L255,60Z" fill="rgba(100,140,180,0.12)" stroke="rgba(100,140,180,0.25)" strokeWidth="0.5"/>
-                    {/* North America */}
-                    <path d="M85,68 L192,60 L262,88 L268,120 L258,158 L238,196 L190,215 L158,218 L115,195 L82,155 L70,110Z" fill="rgba(100,140,180,0.12)" stroke="rgba(100,140,180,0.25)" strokeWidth="0.5"/>
-                    {/* South America */}
-                    <path d="M155,228 L218,222 L248,258 L248,302 L232,348 L205,370 L174,362 L148,330 L142,290 L148,256Z" fill="rgba(100,140,180,0.12)" stroke="rgba(100,140,180,0.25)" strokeWidth="0.5"/>
-                    {/* Europe */}
-                    <path d="M355,78 L412,68 L455,80 L462,110 L445,130 L418,135 L386,122 L362,100Z" fill="rgba(100,140,180,0.12)" stroke="rgba(100,140,180,0.25)" strokeWidth="0.5"/>
-                    {/* Africa */}
-                    <path d="M380,145 L428,138 L462,152 L468,188 L460,225 L445,265 L428,300 L408,318 L378,312 L350,290 L340,255 L344,220 L356,188 L366,162Z" fill="rgba(100,140,180,0.12)" stroke="rgba(100,140,180,0.25)" strokeWidth="0.5"/>
-                    {/* Arabian Peninsula */}
-                    <path d="M462,148 L496,140 L530,148 L542,170 L532,196 L510,206 L485,200 L464,180Z" fill="rgba(100,140,180,0.12)" stroke="rgba(100,140,180,0.25)" strokeWidth="0.5"/>
-                    {/* Main Asia */}
-                    <path d="M462,68 L548,56 L640,56 L714,70 L744,100 L740,140 L718,165 L680,180 L638,192 L598,196 L558,192 L522,180 L490,162 L468,138 L455,108Z" fill="rgba(100,140,180,0.12)" stroke="rgba(100,140,180,0.25)" strokeWidth="0.5"/>
-                    {/* India — highlighted gold */}
-                    <path d="M548,138 L580,128 L618,138 L625,155 L615,172 L598,182 L578,190 L560,184 L546,172 L538,155Z" fill="rgba(195,162,104,0.2)" stroke="rgba(195,162,104,0.55)" strokeWidth="1"/>
-                    {/* SE Asia */}
-                    <path d="M638,180 L668,172 L692,185 L700,208 L682,225 L656,228 L636,215Z" fill="rgba(100,140,180,0.12)" stroke="rgba(100,140,180,0.25)" strokeWidth="0.5"/>
-                    {/* Japan */}
-                    <path d="M705,108 L718,102 L730,110 L728,128 L714,133 L704,124Z" fill="rgba(100,140,180,0.12)" stroke="rgba(100,140,180,0.25)" strokeWidth="0.5"/>
-                    {/* Australia */}
-                    <path d="M645,268 L715,258 L762,278 L770,315 L748,348 L715,358 L672,352 L648,328 L635,302Z" fill="rgba(100,140,180,0.12)" stroke="rgba(100,140,180,0.25)" strokeWidth="0.5"/>
-                    {/* Delivery route tracks (static faint) */}
-                    <path d="M560,160 Q542,148 522,145" stroke="rgba(195,162,104,0.12)" strokeWidth="1" fill="none" strokeDasharray="3,6"/>
-                    <path d="M560,160 Q488,98 400,88" stroke="rgba(195,162,104,0.12)" strokeWidth="1" fill="none" strokeDasharray="3,6"/>
-                    <path d="M560,160 Q392,42 230,100" stroke="rgba(195,162,104,0.12)" strokeWidth="1" fill="none" strokeDasharray="3,6"/>
-                    <path d="M560,160 Q598,163 632,180" stroke="rgba(195,162,104,0.12)" strokeWidth="1" fill="none" strokeDasharray="3,6"/>
-                    <path d="M560,160 Q662,235 730,290" stroke="rgba(195,162,104,0.12)" strokeWidth="1" fill="none" strokeDasharray="3,6"/>
-                    <path d="M560,160 Q522,195 480,210" stroke="rgba(195,162,104,0.12)" strokeWidth="1" fill="none" strokeDasharray="3,6"/>
-                    {/* Animated route — UAE */}
-                    <path d="M560,160 Q542,148 522,145" stroke="rgba(195,162,104,0.75)" strokeWidth="1.5" fill="none" strokeDasharray="6,30">
-                      <animate attributeName="stroke-dashoffset" from="0" to="-36" dur="1.2s" repeatCount="indefinite"/>
-                    </path>
-                    {/* Animated route — UK */}
-                    <path d="M560,160 Q488,98 400,88" stroke="rgba(195,162,104,0.75)" strokeWidth="1.5" fill="none" strokeDasharray="6,34">
-                      <animate attributeName="stroke-dashoffset" from="0" to="-40" dur="2s" repeatCount="indefinite"/>
-                    </path>
-                    {/* Animated route — USA */}
-                    <path d="M560,160 Q392,42 230,100" stroke="rgba(195,162,104,0.75)" strokeWidth="1.5" fill="none" strokeDasharray="6,38">
-                      <animate attributeName="stroke-dashoffset" from="0" to="-44" dur="2.8s" repeatCount="indefinite"/>
-                    </path>
-                    {/* Animated route — SE Asia */}
-                    <path d="M560,160 Q598,163 632,180" stroke="rgba(195,162,104,0.75)" strokeWidth="1.5" fill="none" strokeDasharray="6,30">
-                      <animate attributeName="stroke-dashoffset" from="0" to="-36" dur="1s" repeatCount="indefinite"/>
-                    </path>
-                    {/* Animated route — Australia */}
-                    <path d="M560,160 Q662,235 730,290" stroke="rgba(195,162,104,0.75)" strokeWidth="1.5" fill="none" strokeDasharray="6,34">
-                      <animate attributeName="stroke-dashoffset" from="0" to="-40" dur="2.2s" repeatCount="indefinite"/>
-                    </path>
-                    {/* Animated route — Africa */}
-                    <path d="M560,160 Q522,195 480,210" stroke="rgba(195,162,104,0.75)" strokeWidth="1.5" fill="none" strokeDasharray="6,30">
-                      <animate attributeName="stroke-dashoffset" from="0" to="-36" dur="1.4s" repeatCount="indefinite"/>
-                    </path>
-                    {/* Destination dots */}
-                    <circle cx="522" cy="145" r="3.5" fill="rgba(195,162,104,0.85)">
-                      <animate attributeName="r" values="2.5;5;2.5" dur="2.2s" repeatCount="indefinite" begin="0.3s"/>
-                    </circle>
-                    <circle cx="400" cy="88" r="3.5" fill="rgba(195,162,104,0.85)">
-                      <animate attributeName="r" values="2.5;5;2.5" dur="2.5s" repeatCount="indefinite" begin="0.6s"/>
-                    </circle>
-                    <circle cx="230" cy="100" r="3.5" fill="rgba(195,162,104,0.85)">
-                      <animate attributeName="r" values="2.5;5;2.5" dur="2.8s" repeatCount="indefinite" begin="0.9s"/>
-                    </circle>
-                    <circle cx="632" cy="180" r="3.5" fill="rgba(195,162,104,0.85)">
-                      <animate attributeName="r" values="2.5;5;2.5" dur="2.1s" repeatCount="indefinite" begin="0.2s"/>
-                    </circle>
-                    <circle cx="730" cy="290" r="3.5" fill="rgba(195,162,104,0.85)">
-                      <animate attributeName="r" values="2.5;5;2.5" dur="2.4s" repeatCount="indefinite" begin="0.7s"/>
-                    </circle>
-                    <circle cx="480" cy="210" r="3.5" fill="rgba(195,162,104,0.85)">
-                      <animate attributeName="r" values="2.5;5;2.5" dur="2.3s" repeatCount="indefinite" begin="0.4s"/>
-                    </circle>
-                    {/* Origin — Ahmedabad pulsing rings */}
-                    <circle cx="560" cy="160" r="14" fill="none" stroke="rgba(195,162,104,0.3)" strokeWidth="1">
-                      <animate attributeName="r" values="10;20;10" dur="2.5s" repeatCount="indefinite"/>
-                      <animate attributeName="opacity" values="0.4;0;0.4" dur="2.5s" repeatCount="indefinite"/>
-                    </circle>
-                    <circle cx="560" cy="160" r="8" fill="none" stroke="rgba(195,162,104,0.5)" strokeWidth="1.5">
-                      <animate attributeName="r" values="6;12;6" dur="2.5s" repeatCount="indefinite" begin="0.3s"/>
-                      <animate attributeName="opacity" values="0.6;0;0.6" dur="2.5s" repeatCount="indefinite" begin="0.3s"/>
-                    </circle>
-                    <circle cx="560" cy="160" r="5" fill="rgba(195,162,104,1)"/>
-                    {/* Labels */}
-                    <text x="570" y="156" fontSize="8" fill="rgba(195,162,104,0.9)" fontFamily="system-ui,sans-serif" fontWeight="600">Ahmedabad</text>
-                    <text x="528" y="143" fontSize="6.5" fill="rgba(255,255,255,0.45)" fontFamily="system-ui,sans-serif">UAE</text>
-                    <text x="380" y="84" fontSize="6.5" fill="rgba(255,255,255,0.45)" fontFamily="system-ui,sans-serif">UK</text>
-                    <text x="208" y="97" fontSize="6.5" fill="rgba(255,255,255,0.45)" fontFamily="system-ui,sans-serif">USA</text>
-                    <text x="638" y="176" fontSize="6.5" fill="rgba(255,255,255,0.45)" fontFamily="system-ui,sans-serif">SE Asia</text>
-                    <text x="736" y="288" fontSize="6.5" fill="rgba(255,255,255,0.45)" fontFamily="system-ui,sans-serif">AUS</text>
-                    <text x="488" y="208" fontSize="6.5" fill="rgba(255,255,255,0.45)" fontFamily="system-ui,sans-serif">Africa</text>
-                  </svg>
+                  <ReachGlobe />
                 </div>
               </div>
             </Reveal>
