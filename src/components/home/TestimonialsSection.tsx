@@ -151,11 +151,11 @@ function ReviewCard({ review }: { review: Review }) {
   );
 }
 
-function Column({ items, direction }: { items: Review[]; direction: 'up' | 'down' }) {
+function MarqueeRow({ items, reverse }: { items: Review[]; reverse?: boolean }) {
   const doubled = [...items, ...items];
   return (
-    <div className="tmn-col-wrap">
-      <div className={`tmn-col tmn-col--${direction}`}>
+    <div className="tmn-marquee-row">
+      <div className={`tmn-marquee-track${reverse ? ' tmn-marquee-track--reverse' : ''}`}>
         {doubled.map((r, i) => (
           <ReviewCard key={`${r.name}-${i}`} review={r} />
         ))}
@@ -165,9 +165,8 @@ function Column({ items, direction }: { items: Review[]; direction: 'up' | 'down
 }
 
 export function TestimonialsSection() {
-  const col1 = reviews.slice(0, 4);
-  const col2 = reviews.slice(4, 8);
-  const col3 = reviews.slice(8, 12);
+  const row1 = reviews.slice(0, 6);
+  const row2 = reviews.slice(6, 12);
 
   return (
     <section className="tmn" aria-labelledby="tmn-heading">
@@ -177,10 +176,9 @@ export function TestimonialsSection() {
         <p className="tmn__sub">From 5-star hotels to neighbourhood dhabas — here's what our customers have to say.</p>
       </div>
 
-      <div className="tmn__grid" aria-hidden="true">
-        <Column items={col1} direction="up" />
-        <Column items={col2} direction="down" />
-        <Column items={col3} direction="up" />
+      <div className="tmn__marquee-wrap" aria-hidden="true">
+        <MarqueeRow items={row1} />
+        <MarqueeRow items={row2} reverse />
       </div>
     </section>
   );
