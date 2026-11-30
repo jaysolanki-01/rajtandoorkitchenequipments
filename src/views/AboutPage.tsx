@@ -861,8 +861,18 @@ export function AboutPage() {
             </Reveal>
             <Reveal delay={80}>
               <div className="ab-reach__globe-wrap">
-                <div className="ab-reach__globe-inner">
-                  <ReachGlobe />
+                <div className="ab-reach__globe-scene">
+                  <div className="ab-reach__globe-inner">
+                    <img
+                      src="/images/global-reach.webp"
+                      alt="Global reach map showing export routes from Ahmedabad to UAE, USA, Germany, Brazil and Australia"
+                      className="ab-reach__globe-img"
+                      width={1456}
+                      height={816}
+                      loading="lazy"
+                    />
+                    <div className="ab-reach__globe-shine" aria-hidden="true" />
+                  </div>
                 </div>
               </div>
             </Reveal>
