@@ -155,7 +155,15 @@ export function SiteFooter() {
       {/* ── Bottom bar ── */}
       <div className="sf__bottom">
         <div className="container sf__bottom-inner">
-          <p className="sf__copy">© {year} {brand.fullName}. All rights reserved.</p>
+          <p className="sf__copy">
+            © {year} {brand.fullName}. All rights reserved.
+            <span className="sf__built">
+              Built by{' '}
+              <a href="https://sarvopaya.com/" rel="nofollow noopener noreferrer" target="_blank" className="sf__built-link">
+                Sarvopaya Pvt. Ltd.
+              </a>
+            </span>
+          </p>
           <ul className="sf__legal" role="list">
             <li><Link href="/privacy-policy">Privacy Policy</Link></li>
             <li><Link href="/terms">Terms &amp; Conditions</Link></li>

@@ -2611,7 +2611,10 @@ a, [role="button"] { touch-action: manipulation; }
 .sf__bottom-inner {
   display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem;
 }
-.sf__copy { font-size: 0.8rem; color: rgba(255,255,255,.35); }
+.sf__copy { font-size: 0.8rem; color: rgba(255,255,255,.35); display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.6rem; }
+.sf__built { color: rgba(255,255,255,.25); }
+.sf__built-link { color: rgba(255,255,255,.35); text-decoration: none; transition: color 0.15s; }
+.sf__built-link:hover { color: rgba(255,255,255,.65); }
 .sf__legal { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; }
 .sf__legal a { font-size: 0.8rem; color: rgba(255,255,255,.35); text-decoration: none; transition: color 0.2s; }
 .sf__legal a:hover { color: var(--rt-gold); }
