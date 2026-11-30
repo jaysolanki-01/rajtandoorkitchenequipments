@@ -618,6 +618,7 @@ const B2B_CSS = `
 .b2b-process {
   display: grid; grid-template-columns: repeat(4, 1fr);
   gap: 0; position: relative;
+  background: transparent;
   opacity: 0; transform: translateY(30px);
   transition: opacity 0.6s 0.1s, transform 0.6s 0.1s;
 }
@@ -648,6 +649,7 @@ const B2B_CSS = `
 
 .b2b-step__label {
   font-size: 1.15rem; font-weight: 800;
+  color: #fff;
   margin: 0 0 0.6rem;
 }
 .b2b-step__desc {
