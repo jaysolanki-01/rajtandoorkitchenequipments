@@ -120,19 +120,6 @@ export function TandoorHero() {
     document.fonts?.ready.then(() => ScrollTrigger.refresh());
   }, []);
 
-  const FLOAT_PRODUCTS = [
-    { name: 'Commercial Gas Range',      x: '5%',  y: '18%', delay: '0s',    dur: '6.2s' },
-    { name: 'Two Burner Range',          x: '78%', y: '12%', delay: '0.8s',  dur: '7s'   },
-    { name: 'Flat Top Griddle',          x: '3%',  y: '58%', delay: '1.4s',  dur: '5.8s' },
-    { name: 'Salamander Grill',          x: '80%', y: '65%', delay: '0.3s',  dur: '6.6s' },
-    { name: 'Tilting Braising Pan',      x: '8%',  y: '82%', delay: '2.1s',  dur: '7.4s' },
-    { name: 'Visi Cooler',               x: '74%', y: '82%', delay: '1.7s',  dur: '5.5s' },
-    { name: 'Stainless Steel Work Table',x: '28%', y: '8%',  delay: '0.5s',  dur: '8s'   },
-    { name: 'Utility Trolley',           x: '55%', y: '88%', delay: '2.6s',  dur: '6.8s' },
-    { name: 'Dish Landing Table',        x: '62%', y: '22%', delay: '1.1s',  dur: '7.2s' },
-    { name: 'Service Trolley',           x: '38%', y: '75%', delay: '1.9s',  dur: '6s'   },
-  ];
-
   const goToChapter = (i: number) => {
     const section = sectionRef.current;
     if (!section) return;
@@ -195,26 +182,6 @@ export function TandoorHero() {
             </svg>
           </div>
 
-          {/* Floating product name pills */}
-          <div className="stage__float-bg" aria-hidden="true">
-            {FLOAT_PRODUCTS.map((p) => (
-              <span
-                key={p.name}
-                className="stage__float-pill"
-                style={{
-                  left: p.x,
-                  top: p.y,
-                  animationDelay: p.delay,
-                  animationDuration: p.dur,
-                }}
-              >
-                <svg width="6" height="6" viewBox="0 0 6 6" fill="none" aria-hidden="true">
-                  <circle cx="3" cy="3" r="2.5" fill="rgba(195,162,104,0.9)" />
-                </svg>
-                {p.name}
-              </span>
-            ))}
-          </div>
         </div>
 
         <div className="hero__content">
