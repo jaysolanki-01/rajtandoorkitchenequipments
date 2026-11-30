@@ -2524,6 +2524,25 @@ a, [role="button"] { touch-action: manipulation; }
     linear-gradient(90deg, rgba(11,21,40,.88) 0%, rgba(11,21,40,.48) 30%, rgba(11,21,40,0) 52%),
     radial-gradient(ellipse 120% 90% at 60% 50%, rgba(0,0,0,0) 55%, rgba(5,12,28,.65) 100%);
 }
+.stage__gujarat {
+  position: absolute; inset: 0; pointer-events: none;
+  display: flex; align-items: center; justify-content: flex-end;
+  padding-right: 2%;
+  mix-blend-mode: screen;
+  opacity: 0.12;
+  z-index: 10;
+}
+.stage__gujarat-svg {
+  width: 54%; max-width: 540px; height: auto; display: block;
+  filter: drop-shadow(0 0 32px rgba(195,162,104,0.35));
+}
+@media (max-width: 860px) {
+  .stage__gujarat { opacity: 0.08; }
+  .stage__gujarat-svg { width: 72%; }
+}
+@media (max-width: 540px) {
+  .stage__gujarat { opacity: 0.07; }
+}
 
 .product-photo {
   position: absolute;
@@ -5657,18 +5676,25 @@ body.is-checkout .sf { display: none !important; }
   align-items: center;
   gap: 1.25rem;
   flex-shrink: 0;
-  min-width: 190px;
-  max-width: 220px;
+  min-width: 180px;
+  max-width: 200px;
 }
 .ab-founder__avatar {
-  width: 110px;
-  height: 110px;
-  border-radius: 50%;
+  width: 180px;
+  flex-shrink: 0;
+  border-radius: 16px;
   overflow: hidden;
-  border: 3px solid rgba(195,162,104,0.3);
-  box-shadow: 0 4px 20px rgba(195,162,104,0.18);
+  border: 2px solid rgba(195,162,104,0.28);
+  box-shadow: 0 8px 32px rgba(195,162,104,0.14), 0 2px 8px rgba(0,0,0,0.12);
+  background: #f5f0e8;
 }
-.ab-founder__avatar-svg { width: 100%; height: 100%; display: block; }
+.ab-founder__avatar-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+  object-position: top center;
+}
 .ab-founder__id { text-align: center; }
 .ab-founder__name {
   font-size: 1.25rem;
@@ -7392,10 +7418,10 @@ body { overflow-x: hidden; }
   .ab-serve__grid { grid-template-columns: 1fr 1fr; }
   .ab-offer__grid { grid-template-columns: 1fr; }
   .ab-why__grid { grid-template-columns: 1fr; }
-  .ab-founder__card-left { flex-direction: column; align-items: center; }
+  .ab-founder__card-left { flex-direction: column; align-items: center; min-width: 0; max-width: 100%; }
   .ab-founder__id { text-align: center; }
   .ab-founder__meta { align-items: center; }
-  .ab-founder__avatar { width: 90px; height: 90px; }
+  .ab-founder__avatar { width: 140px; }
 }
 
 /* ── Commercial section extra-small ── */
