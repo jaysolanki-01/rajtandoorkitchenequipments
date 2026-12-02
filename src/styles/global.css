@@ -749,6 +749,13 @@ a, [role="button"] { touch-action: manipulation; }
   /* Keep logo even smaller on small phones */
   .sh__logo img { height: 44px !important; max-width: 155px !important; }
 }
+/* Very small phones (≤420px): shrink icons + padding so header fits */
+@media (max-width: 420px) {
+  .sh__inner { padding: 0 8px; gap: 0; }
+  .sh__actions { gap: 0; }
+  .sh__icon-btn { width: 36px; height: 36px; }
+  .sh__logo img { height: 40px !important; max-width: 148px !important; }
+}
 
 /* ── Page layout ───────────────────────────────────────────────────────────── */
 .page-main {
@@ -3759,8 +3766,14 @@ a.od-item__name:hover { color: var(--rt-gold); text-decoration: underline; }
 @media (max-width: 560px) {
   .acct-order-row { gap: 0.6rem; }
   .acct-order-row__price { display: none; }
-  .acct-pstat { padding: 0.4rem 0.75rem; }
-  .acct-pstat__val { font-size: 1.4rem; }
+  /* Hide secure badge so body text gets full width */
+  .acct-biz-banner { padding: 1rem; gap: 0.75rem; }
+  .acct-biz-banner__secure { display: none; }
+  /* Stat cards: each takes equal 1/3 width, labels can wrap */
+  .acct-pstat { flex: 1; min-width: 0; padding: 0.5rem 0.3rem; }
+  .acct-pstat__val { font-size: 1.3rem; }
+  .acct-pstat__val--link { font-size: 1rem; }
+  .acct-pstat__label { white-space: normal; font-size: 0.58rem; letter-spacing: 0.04em; }
 }
 
 /* Sub-page compact header (breadcrumb + title) */
