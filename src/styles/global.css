@@ -10147,10 +10147,21 @@ table { max-width: 100%; }
 
   /* Push WhatsApp and Call FABs above the bottom nav */
   .wa-fab {
-    bottom: calc(env(safe-area-inset-bottom, 0px) + 4.5rem);
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 5.5rem);
   }
   .call-fab {
-    bottom: calc(env(safe-area-inset-bottom, 0px) + 8rem);
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 9.5rem);
+  }
+
+  /* Cart drawer and backdrop sit above the bottom nav on mobile */
+  .cart-backdrop { z-index: 945; }
+  .cart-drawer {
+    z-index: 960;
+    bottom: 0;
+  }
+  /* Add padding so footer buttons clear the bottom nav bar */
+  .cart-drawer__footer {
+    padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 84px);
   }
 
   /* Extra page padding so content isn't hidden behind the nav */
