@@ -48,7 +48,7 @@ const stackedShots: Record<ShotName, CameraKey> = {
   reveal1: { pos: [1.2, 3.6, 11.4], target: [0, 1.0, 0], rotY: 0.02, shiftX: 0, shiftY: 0.2, fov: 30 },
   craft: { pos: [1.4, 3.2, 9.8], target: [0, 1.1, 0], rotY: -0.25, shiftX: 0, shiftY: 0.21, fov: 30 },
   chamber: { pos: [0.5, 5.8, 7.4], target: [0, 1.6, 0], rotY: -0.1, shiftX: 0, shiftY: 0.2, fov: 30 },
-  details: { pos: [1.6, 1.7, 9.6], target: [0, 0.85, 0], rotY: 0.15, shiftX: 0, shiftY: 0.2, fov: 30 },
+  details: { pos: [1.6, 2.4, 10.4], target: [0, 1.0, 0], rotY: 0.15, shiftX: 0, shiftY: 0.12, fov: 30 },
   complete: { pos: [1.2, 3.5, 11.4], target: [0, 1.0, 0], rotY: 0.03, shiftX: 0, shiftY: 0.22, fov: 30 },
 };
 
