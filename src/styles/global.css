@@ -1342,7 +1342,7 @@ a, [role="button"] { touch-action: manipulation; }
   }
   .pc:hover { transform: none; box-shadow: none; }
 
-  /* Left: image panel */
+  /* Right: image panel (swapped — details left, image right on mobile) */
   .pc__img-wrap {
     position: relative;
     inset: auto;
@@ -1352,6 +1352,7 @@ a, [role="button"] { touch-action: manipulation; }
     border-radius: 0;
     z-index: 1;
     flex-shrink: 0;
+    order: 2;
   }
   .pc__img-link {
     display: block;
@@ -1365,33 +1366,35 @@ a, [role="button"] { touch-action: manipulation; }
     border-radius: 0;
   }
 
-  /* Discount badge: top-left of image */
+  /* Discount badge: top-right of image (image is now on the right) */
   .pc__discount-badge {
     top: 0.5rem;
-    left: 0.5rem;
+    left: auto;
+    right: 0.5rem;
     font-size: 0.58rem;
     padding: 0.18rem 0.48rem;
     border-radius: 999px;
   }
   .pc__free-delivery {
     bottom: 0.5rem;
-    left: 0.5rem;
+    left: auto;
+    right: 0.5rem;
     font-size: 0.52rem;
     padding: 0.22rem 0.5rem;
     gap: 0.22rem;
   }
 
-  /* Wishlist: inside image, top-right corner */
+  /* Wishlist: inside image (now on right), top-right corner */
   .pc__wishlist {
     position: absolute;
     top: 0.5rem;
-    left: 102px;
-    right: auto;
+    left: auto;
+    right: 0.5rem;
     z-index: 5;
   }
   .wishlist-btn { width: 28px; height: 28px; }
 
-  /* Right: info panel */
+  /* Left: info panel (swapped — details left, image right on mobile) */
   .pc__body {
     position: relative;
     inset: auto;
@@ -1402,8 +1405,9 @@ a, [role="button"] { touch-action: manipulation; }
     display: flex;
     flex-direction: column;
     gap: 0;
-    border-radius: 0 16px 16px 0;
+    border-radius: 16px 0 0 16px;
     overflow: hidden;
+    order: 1;
   }
 
   /* Category chip */
@@ -2719,6 +2723,17 @@ a, [role="button"] { touch-action: manipulation; }
 }
 
 
+/* Idle rotation on the fallback photo (shown when WebGL is unavailable) */
+@keyframes tandoor-idle-rock {
+  0%, 100% { transform: perspective(500px) rotateY(0deg); }
+  30%       { transform: perspective(500px) rotateY(14deg); }
+  70%       { transform: perspective(500px) rotateY(-14deg); }
+}
+.product-photo--fallback .product-photo__frame img {
+  animation: tandoor-idle-rock 8s ease-in-out infinite;
+  transform-origin: center center;
+}
+
 .product-photo {
   position: absolute;
   top: calc(var(--header-h) + 2vh); bottom: 3vh;
@@ -2850,7 +2865,7 @@ a, [role="button"] { touch-action: manipulation; }
 .hero[data-layout='stacked'] .chapter__features li { font-size:0.72rem; padding-bottom:0.3rem; }
 .hero[data-layout='stacked'] .chapter__tag { margin-top:0.75rem; }
 .hero[data-layout='stacked'] .cta-row { margin-top:0.9rem; gap:0.6rem; }
-.hero[data-layout='stacked'] .cta-row .btn { flex:1 1 140px; }
+.hero[data-layout='stacked'] .cta-row .btn { flex:1 1 140px; white-space: nowrap; }
 .hero[data-layout='stacked'] .stage__vignette {
   background:
     /* Strong top fade to keep text legible over the image */
@@ -4130,9 +4145,11 @@ a.od-item__name:hover { color: var(--rt-gold); text-decoration: underline; }
 @media (max-width: 1000px) { .cs__cards { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 640px) {
   .cs__cards { grid-template-columns: 1fr; }
-  .cs__stats { flex-direction: column; }
-  .cs__stat { border-right: none; border-bottom: 1px solid rgba(255,255,255,.08); }
-  .cs__stat:last-child { border-bottom: none; }
+  .cs__stats { display: grid; grid-template-columns: 1fr 1fr; }
+  .cs__stat { border-bottom: 1px solid rgba(255,255,255,.08); border-right: none; }
+  .cs__stat:nth-child(odd) { border-right: 1px solid rgba(255,255,255,.08); }
+  .cs__stat:last-child,
+  .cs__stat:nth-last-child(2) { border-bottom: none; }
   .cs__bottom { flex-direction: column; align-items: flex-start; }
 }
 /* â”€â”€ Section utilities â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
