@@ -1147,10 +1147,14 @@ a, [role="button"] { touch-action: manipulation; }
   }
   .cshow__track {
     overflow-x: auto;
+    overflow-y: hidden;
+    width: 100%;
     padding-bottom: 1rem;
     scroll-snap-type: x mandatory;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
+    will-change: auto; /* clear desktop will-change:transform so native scroll works */
+    touch-action: pan-x;
   }
   .cshow__track::-webkit-scrollbar { display: none; }
   .cshow__card { scroll-snap-align: start; width: 144px; }
@@ -2889,7 +2893,7 @@ a, [role="button"] { touch-action: manipulation; }
   .hero[data-layout='stacked'] .chapter__tag { display: none; }
   .hero[data-layout='stacked'] .cta-row { margin-top: 0.7rem; }
   .hero[data-layout='stacked'] .cta-row .btn { padding: 0.6rem 1rem; font-size: 0.84rem; }
-  .hero[data-layout='stacked'] .hero__copy { max-height: calc(46vh - var(--header-h) - var(--ann-h) - 1vh); }
+  .hero[data-layout='stacked'] .hero__copy { max-height: calc(50vh - var(--header-h) - var(--ann-h)); overflow: visible; }
 }
 .hero[data-motion='reduced'] .chapter + .chapter { display:none; }
 

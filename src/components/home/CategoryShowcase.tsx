@@ -41,7 +41,12 @@ export function CategoryShowcase() {
     const track = trackRef.current;
     if (!section || !track) return;
 
-    if (window.innerWidth < 768) return;
+    if (window.innerWidth < 768) {
+      // Ensure no stale desktop transform blocks native touch scroll
+      track.style.transform = '';
+      section.style.height = '';
+      return;
+    }
 
     const updateHeight = () => {
       const shift = Math.max(0, track.scrollWidth - window.innerWidth + 128);
