@@ -1048,6 +1048,11 @@ a, [role="button"] { touch-action: manipulation; }
   gap: 0.65rem;
 }
 
+/* Scroll wrapper — desktop: JS drives translateX; mobile: native overflow scroll */
+.cshow__scroll-wrap {
+  overflow: hidden; /* desktop clips; mobile overrides to auto below */
+}
+
 /* Horizontal card track */
 .cshow__track {
   display: flex;
@@ -1145,18 +1150,21 @@ a, [role="button"] { touch-action: manipulation; }
     overflow: visible;
     padding-bottom: 0;
   }
-  .cshow__track {
-    overflow-x: auto;
+  /* Scroll wrapper becomes the native-scroll container on mobile */
+  .cshow__scroll-wrap {
+    overflow-x: scroll;
     overflow-y: hidden;
-    width: 100%;
-    padding-bottom: 1rem;
-    scroll-snap-type: x mandatory;
     -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x mandatory;
     scrollbar-width: none;
-    will-change: auto; /* clear desktop will-change:transform so native scroll works */
     touch-action: pan-x;
   }
-  .cshow__track::-webkit-scrollbar { display: none; }
+  .cshow__scroll-wrap::-webkit-scrollbar { display: none; }
+  /* Track resets to plain flex row — no transform, no overflow */
+  .cshow__track {
+    will-change: auto;
+    padding-bottom: 1rem;
+  }
   .cshow__card { scroll-snap-align: start; width: 144px; }
   .cshow__arch { width: 144px; height: 190px; border-radius: 72px 72px 0 0; }
   .cshow__header { flex-direction: column; align-items: flex-start; gap: 1rem; }

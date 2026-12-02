@@ -93,8 +93,9 @@ export function CategoryShowcase() {
           </Link>
         </div>
 
-        {/* Scroll track */}
-        <div className="cshow__track" ref={trackRef}>
+        {/* Scroll track — wrapper handles native scroll on mobile, track is the flex row */}
+        <div className="cshow__scroll-wrap" ref={trackRef}>
+        <div className="cshow__track">
           {CATEGORIES.map((cat, i) => (
             <Link
               key={cat.slug}
@@ -135,6 +136,7 @@ export function CategoryShowcase() {
               </div>
             </Link>
           ))}
+        </div>
         </div>
 
       </div>
