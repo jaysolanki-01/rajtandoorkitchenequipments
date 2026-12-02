@@ -66,7 +66,7 @@ html {
 
 body {
   margin: 0;
-  overflow-x: hidden;
+  overflow-x: clip; /* 'clip' prevents horizontal overflow without creating a scroll container (avoids breaking GSAP ScrollTrigger in Safari) */
   background: var(--rt-bg);
   color: var(--rt-text);
   font-family: var(--font-body);
