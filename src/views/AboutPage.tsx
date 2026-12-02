@@ -94,7 +94,7 @@ function HeroTitle() {
   const line1 = ['Built', 'in'];
   const line2 = ['Delivered', 'to', 'the'];
   return (
-    <h1 className="ab-hero__title" aria-label="Built in Gujarat, Delivered to the World.">
+    <h1 className="ab-hero__title" aria-label="Built in Gujarat, Delivered to the World">
       <span className="ab-hero__title-line">
         {line1.map((w, i) => (
           <span key={w} className="ab-hero__word" style={{ '--wi': i } as React.CSSProperties}>{w}</span>
@@ -107,7 +107,6 @@ function HeroTitle() {
           <span key={w} className="ab-hero__word" style={{ '--wi': i + 4 } as React.CSSProperties}>{w}</span>
         ))}
         <span className="ab-hero__word ab-hero__word--gold" style={{ '--wi': 7 } as React.CSSProperties}>World</span>
-        <span className="ab-hero__word" style={{ '--wi': 8 } as React.CSSProperties}>.</span>
       </span>
     </h1>
   );
