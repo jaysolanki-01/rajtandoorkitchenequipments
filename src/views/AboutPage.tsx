@@ -903,60 +903,6 @@ export function AboutPage() {
           </div>
         </section>
 
-        {/* ── 9. Equipment Showcase ───────────────────────────────────── */}
-        <section className="ab-equip" aria-labelledby="equip-h2">
-          <div className="container">
-            <Reveal>
-              <div className="ab-equip__head">
-                <span className="ab-label">What We Manufacture</span>
-                <h2 id="equip-h2" className="ab-h2">Our Commercial Kitchen Equipment Range</h2>
-                <p className="ab-equip__sub">
-                  From high-heat cooking stations to cold storage and stainless steel fabrication — every product is built at our Ahmedabad facility for demanding professional kitchens.
-                </p>
-              </div>
-            </Reveal>
-            <ul className="ab-equip__grid" role="list">
-              {[
-                { name: 'Commercial Gas Range',       cat: 'Cooking Ranges',     icon: 'M4 7h16M4 12h16M4 17h16M2 7h2M2 12h2M2 17h2M20 7h2M20 12h2M20 17h2',                                                                    img: '/images/raj-tandoor-product.webp' },
-                { name: 'Two Burner Range',           cat: 'Cooking Ranges',     icon: 'M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zM8 10h8v2H8z M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z', img: '/images/raj-tandoor-product.webp' },
-                { name: 'Flat Top Griddle',           cat: 'Fryers & Griddles',  icon: 'M3 3h18v4H3zM3 10h18v4H3zM3 17h18v4H3z',                                                                                               img: '/images/raj-tandoor-product.webp' },
-                { name: 'Salamander Grill',           cat: 'Cooking Ranges',     icon: 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM2 12h3M19 12h3M12 2v3M12 19v3',                                                              img: '/images/raj-tandoor-product.webp' },
-                { name: 'Tilting Braising Pan',       cat: 'Cooking Ranges',     icon: 'M4 8h16a1 1 0 0 1 1 1v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a1 1 0 0 1 1-1zM8 8V6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2',                   img: '/images/raj-tandoor-product.webp' },
-                { name: 'Visi Cooler',                cat: 'Refrigeration',      icon: 'M8 2v20M16 2v20M2 12h20M2 6h4M18 6h4M2 18h4M18 18h4',                                                                                  img: '/images/raj-tandoor-product.webp' },
-                { name: 'Stainless Steel Work Table', cat: 'SS Fabrication',     icon: 'M3 5h18v3H3zM3 8h18v11H3zM7 8v11M12 8v11M17 8v11',                                                                                     img: '/images/raj-tandoor-product.webp' },
-                { name: 'Utility Trolley',            cat: 'Storage & Handling', icon: 'M5 17H3a2 2 0 0 1-2-2V5h18v10a2 2 0 0 1-2 2h-2M9 17h6M9 17a2 2 0 1 1-4 0 2 2 0 0 1 4 0zM15 17a2 2 0 1 0 4 0 2 2 0 0 0-4 0z',       img: '/images/raj-tandoor-product.webp' },
-                { name: 'Dish Landing Table',         cat: 'SS Fabrication',     icon: 'M3 5h18v3H3zM3 8h18v11H3z',                                                                                                             img: '/images/raj-tandoor-product.webp' },
-                { name: 'Service Trolley',            cat: 'Storage & Handling', icon: 'M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z',          img: '/images/raj-tandoor-product.webp' },
-              ].map((p, i) => (
-                <li key={p.name}>
-                  <Reveal delay={i * 30}>
-                    <div className="ab-equip-card">
-                      <div className="ab-equip-card__img-wrap">
-                        <img src={p.img} alt={p.name} className="ab-equip-card__img" width={400} height={400} loading="lazy" />
-                        <div className="ab-equip-card__overlay" />
-                        <span className="ab-equip-card__icon" aria-hidden="true">
-                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" width="22" height="22">
-                            <path d={p.icon} />
-                          </svg>
-                        </span>
-                      </div>
-                      <div className="ab-equip-card__body">
-                        <span className="ab-equip-card__cat">{p.cat}</span>
-                        <h3 className="ab-equip-card__name">{p.name}</h3>
-                      </div>
-                    </div>
-                  </Reveal>
-                </li>
-              ))}
-            </ul>
-            <Reveal delay={80}>
-              <div className="ab-equip__footer">
-                <Link href="/shop" className="btn btn--gold btn--lg">View All Equipment</Link>
-                <Link href="/contact?type=quote" className="btn btn--outline ab-equip__quote-btn">Request a Quote</Link>
-              </div>
-            </Reveal>
-          </div>
-        </section>
 
         {/* ── 10. CTA ──────────────────────────────────────────────────── */}
         <section className="ab-cta" aria-labelledby="cta-h2">
