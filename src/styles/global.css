@@ -2532,6 +2532,9 @@ a, [role="button"] { touch-action: manipulation; }
 .pdp3__related-arrow:hover { border-color: var(--rt-gold); color: var(--rt-gold); }
 .pdp3__related-track { display: flex; gap: 1.25rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: thin; padding-bottom: 0.5rem; list-style: none; margin: 0; padding-left: 0; }
 .pdp3__related-item { flex: 0 0 260px; scroll-snap-align: start; }
+/* Related product images always show full product — no cropping */
+.pdp3__related-item .pc__img { object-fit: contain; padding: 0.5rem; }
+.pdp3__related-item .pc__img-wrap { background: #f4f4f4; }
 
 /* Mobile sticky bar */
 .pdp3__sticky-bar { display: none; position: fixed; bottom: 0; left: 0; right: 0; background: var(--rt-bg); border-top: 1px solid var(--rt-border); box-shadow: 0 -4px 24px rgba(0,0,0,0.1); z-index: 90; padding: 0.75rem 0; }
@@ -7969,21 +7972,27 @@ body.is-checkout .sf { display: none !important; }
   .shop-count { font-size: 0.82rem; }
 }
 
-/* ── Breadcrumb mobile — show only Home › Current Page ── */
+/* ── Breadcrumb mobile — all items, horizontally scrollable ── */
 @media (max-width: 600px) {
-  .breadcrumb ol { flex-wrap: nowrap; font-size: 0.7rem; gap: 0.2rem; }
-  /* Hide middle items (categories between Home and current page) */
-  .breadcrumb li:not(:first-child):not(:last-child) { display: none; }
-  .breadcrumb a { padding: 0.25rem 0.55rem; }
-  /* Current page: full width, no truncation */
+  .breadcrumb { overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  .breadcrumb::-webkit-scrollbar { display: none; }
+  .breadcrumb ol { flex-wrap: nowrap; font-size: 0.68rem; gap: 0.15rem; }
+  .breadcrumb li { flex-shrink: 0; }
+  .breadcrumb a { padding: 0.22rem 0.5rem; white-space: nowrap; }
   .breadcrumb [aria-current] {
-    padding: 0.25rem 0.65rem;
-    max-width: none;
-    overflow: visible;
+    padding: 0.22rem 0.5rem;
     white-space: nowrap;
     display: inline-flex;
     align-items: center;
+    flex-shrink: 0;
   }
+}
+
+/* ── Related Products — 2 columns on mobile ── */
+@media (max-width: 600px) {
+  .pdp3__related-item { flex: 0 0 calc(50vw - 2rem); }
+  .pdp3__related-track { gap: 0.75rem; }
+  .pdp3__related-nav { display: none; }
 }
 
 /* ── Homepage hero on very small screens ── */
