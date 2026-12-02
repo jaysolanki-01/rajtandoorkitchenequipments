@@ -57,10 +57,10 @@ const INDUSTRIES = [
 ];
 
 const PROCESS = [
-  { n: '01', label: 'Enquire', desc: 'Tell us your kitchen size, cuisine type, volume, and budget. No forms, just a call or WhatsApp.' },
-  { n: '02', label: 'Get Quoted', desc: 'Receive a detailed B2B proposal with volume pricing within 24 hours.' },
-  { n: '03', label: 'We Build', desc: 'Custom-fabricated to your exact specs. Standard lead time: 2–3 weeks.' },
-  { n: '04', label: 'Installed', desc: 'Pan-India delivery with professional installation and staff training included.' },
+  { n: '01', icon: 'M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.49 12 19.79 19.79 0 0 1 1.44 3.4 2 2 0 0 1 3.42 1h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.4a16 16 0 0 0 5.65 5.65l1.76-1.76a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 14.5z', label: 'Enquire', desc: 'Tell us your kitchen size, cuisine type, volume, and budget. No forms, just a call or WhatsApp.' },
+  { n: '02', icon: 'M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M16 13H8M16 17H8M10 9H8', label: 'Get Quoted', desc: 'Receive a detailed B2B proposal with volume pricing within 24 hours.' },
+  { n: '03', icon: 'M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z', label: 'We Build', desc: 'Custom-fabricated to your exact specs. Standard lead time: 2–3 weeks.' },
+  { n: '04', icon: 'M22 11.08V12a10 10 0 1 1-5.93-9.14M22 4 12 14.01l-3-3', label: 'Installed', desc: 'Pan-India delivery with professional installation and staff training included.' },
 ];
 
 const BENEFITS = [
@@ -300,13 +300,22 @@ export function B2BPage() {
             </div>
             <div className={`b2b-process${procReveal.vis ? ' b2b-vis' : ''}`}>
               {PROCESS.map((step, i) => (
-                <div key={i} className="b2b-step" style={{ animationDelay: `${i * 0.12}s` }}>
-                  <div className="b2b-step__num">{step.n}</div>
-                  <div className="b2b-step__body">
-                    <h3 className="b2b-step__label">{step.label}</h3>
-                    <p className="b2b-step__desc">{step.desc}</p>
+                <div key={i} className="b2b-step" style={{ animationDelay: `${i * 0.15}s` }}>
+                  <div className="b2b-step__num" aria-hidden="true">{step.n}</div>
+                  <div className="b2b-step__icon-wrap">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <path d={step.icon} />
+                    </svg>
                   </div>
-                  {i < PROCESS.length - 1 && <div className="b2b-step__connector" aria-hidden="true" />}
+                  <h3 className="b2b-step__label">{step.label}</h3>
+                  <p className="b2b-step__desc">{step.desc}</p>
+                  {i < PROCESS.length - 1 && (
+                    <div className="b2b-step__connector" aria-hidden="true">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                        <path d="M5 12h14M12 5l7 7-7 7"/>
+                      </svg>
+                    </div>
+                  )}
                 </div>
               ))}
             </div>
@@ -778,44 +787,92 @@ const B2B_CSS = `
 /* ── PROCESS ── */
 .b2b-process {
   display: grid; grid-template-columns: repeat(4, 1fr);
-  gap: 0; position: relative;
-  background: transparent;
-  padding: 0;
+  gap: 1.25rem; position: relative;
+  background: transparent; padding: 0;
   opacity: 0; transform: translateY(30px);
   transition: opacity 0.6s 0.1s, transform 0.6s 0.1s;
 }
 .b2b-process.b2b-vis { opacity: 1; transform: translateY(0); }
-.b2b-process.b2b-vis .b2b-step { animation: b2b-fadeUp 0.6s ease both; }
+.b2b-process.b2b-vis .b2b-step { animation: b2b-fadeUp 0.55s cubic-bezier(0.22,1,0.36,1) both; }
 
 .b2b-step {
   position: relative;
-  padding: 2.5rem 2rem 2.5rem 0;
-  border-top: 2px solid rgba(196,136,42,0.35);
+  padding: 2rem 1.75rem 2rem;
+  background: rgba(255,255,255,0.025);
+  border: 1px solid rgba(196,136,42,0.18);
+  border-radius: 1.25rem;
+  overflow: hidden;
+  transition: transform 0.35s ease, border-color 0.35s ease,
+              background 0.35s ease, box-shadow 0.35s ease;
+  cursor: default;
 }
-.b2b-step:not(:first-child) { padding-left: 2rem; }
-
-.b2b-step__connector {
-  display: none;
+.b2b-step::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 10% -10%, rgba(196,136,42,0.1) 0%, transparent 60%);
+  opacity: 0; transition: opacity 0.35s;
   pointer-events: none;
 }
+.b2b-step:hover {
+  transform: translateY(-6px);
+  border-color: rgba(196,136,42,0.45);
+  background: rgba(196,136,42,0.04);
+  box-shadow: 0 24px 48px rgba(0,0,0,0.35), 0 0 0 1px rgba(196,136,42,0.08);
+}
+.b2b-step:hover::before { opacity: 1; }
 
+/* Ghost number — large background */
 .b2b-step__num {
-  font-size: 3.5rem; font-weight: 900;
-  color: rgba(196,136,42,0.15);
-  letter-spacing: -0.04em;
-  line-height: 1;
-  margin-bottom: 1rem;
-  font-variant-numeric: tabular-nums;
+  position: absolute; top: 0.5rem; right: 1rem;
+  font-size: 5rem; font-weight: 900;
+  color: rgba(196,136,42,0.09);
+  letter-spacing: -0.05em; line-height: 1;
+  pointer-events: none; user-select: none;
+  transition: color 0.35s;
+}
+.b2b-step:hover .b2b-step__num { color: rgba(196,136,42,0.16); }
+
+/* Icon */
+.b2b-step__icon-wrap {
+  display: flex; align-items: center; justify-content: center;
+  width: 48px; height: 48px;
+  background: rgba(196,136,42,0.1);
+  border: 1px solid rgba(196,136,42,0.25);
+  border-radius: 12px;
+  color: var(--b2b-gold);
+  margin-bottom: 1.4rem;
+  transition: background 0.35s, border-color 0.35s, box-shadow 0.35s;
+  flex-shrink: 0;
+}
+.b2b-step:hover .b2b-step__icon-wrap {
+  background: rgba(196,136,42,0.18);
+  border-color: rgba(196,136,42,0.5);
+  box-shadow: 0 0 16px rgba(196,136,42,0.2);
 }
 
 .b2b-step__label {
-  font-size: 1.15rem; font-weight: 800;
-  color: #fff;
-  margin: 0 0 0.6rem;
+  font-size: 1.1rem; font-weight: 800;
+  color: #fff; margin: 0 0 0.6rem;
 }
 .b2b-step__desc {
-  font-size: 0.85rem; color: rgba(255,255,255,0.5);
-  line-height: 1.7; margin: 0;
+  font-size: 0.84rem; color: rgba(255,255,255,0.5);
+  line-height: 1.75; margin: 0;
+}
+
+/* Arrow connector */
+.b2b-step__connector {
+  position: absolute; top: 50%; right: -0.9rem;
+  transform: translateY(-50%);
+  color: rgba(196,136,42,0.4);
+  z-index: 1; pointer-events: none;
+  display: flex;
+}
+@keyframes b2b-arrow-pulse {
+  0%,100% { opacity: 0.4; transform: translateY(-50%) translateX(0); }
+  50%      { opacity: 0.8; transform: translateY(-50%) translateX(3px); }
+}
+.b2b-process.b2b-vis .b2b-step__connector {
+  animation: b2b-arrow-pulse 2s ease-in-out infinite;
 }
 
 /* ── TESTIMONIALS ── */
