@@ -58,8 +58,15 @@ html.has-ann { --ann-h: 44px; }
 /* ── Reset / Base ──────────────────────────────────────────────────────────── */
 *, *::before, *::after { box-sizing: border-box; }
 
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  overflow-x: hidden;
+}
+
 body {
   margin: 0;
+  overflow-x: hidden;
   background: var(--rt-bg);
   color: var(--rt-text);
   font-family: var(--font-body);
@@ -810,7 +817,7 @@ a, [role="button"] { touch-action: manipulation; }
   width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
 }
 .search-overlay__close:hover { background: var(--rt-bg2); }
-.search-overlay__results { max-height: calc(100vh - var(--header-h) - 60px); overflow-y: auto; }
+.search-overlay__results { max-height: calc(100vh - var(--header-h) - 60px); max-height: calc(100svh - var(--header-h) - 60px); overflow-y: auto; }
 .search-overlay__result {
   display: flex; align-items: center; gap: 1rem;
   padding: 0.85rem var(--gutter); text-decoration: none; color: var(--rt-text);
@@ -991,6 +998,7 @@ a, [role="button"] { touch-action: manipulation; }
   position: sticky;
   top: 0;
   height: 100vh;
+  height: 100svh;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -4325,6 +4333,7 @@ body.is-checkout .sf { display: none !important; }
 
 .co-page {
   min-height: 100vh;
+  min-height: 100svh;
   background: #FAF9F6;
   display: flex;
   flex-direction: column;
@@ -7455,6 +7464,7 @@ body.is-checkout .sf { display: none !important; }
 .b2b-hero {
   position: relative;
   min-height: 100vh;
+  min-height: 100svh;
   display: flex; align-items: center;
   overflow: hidden;
   background: #080605;
