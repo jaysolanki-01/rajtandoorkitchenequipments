@@ -405,7 +405,7 @@ const B2B_CSS = `
   font-weight: 800;
   line-height: 1.15;
   letter-spacing: -0.02em;
-  margin: 0 0 2.5rem;
+  margin: 0 0 1.5rem;
 }
 
 .b2b-btn {
@@ -453,7 +453,7 @@ const B2B_CSS = `
 }
 
 /* ── Section base ── */
-.b2b-section { padding: clamp(5rem, 8vw, 9rem) 0; }
+.b2b-section { padding: clamp(3.5rem, 5vw, 6rem) 0; }
 .b2b-section--alt { background: var(--b2b-bg2); }
 
 .b2b-section__header { text-align: center; opacity: 0; transform: translateY(30px); transition: opacity 0.7s, transform 0.7s; }
@@ -780,6 +780,7 @@ const B2B_CSS = `
   display: grid; grid-template-columns: repeat(4, 1fr);
   gap: 0; position: relative;
   background: transparent;
+  padding: 0;
   opacity: 0; transform: translateY(30px);
   transition: opacity 0.6s 0.1s, transform 0.6s 0.1s;
 }
