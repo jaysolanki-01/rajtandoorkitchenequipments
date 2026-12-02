@@ -10048,3 +10048,95 @@ table { max-width: 100%; }
   .call-fab { bottom: 4.5rem; right: 1rem; width: 46px; height: 46px; }
   .call-fab__tooltip { display: none; }
 }
+
+/* ── Mobile Bottom Navigation Bar ───────────────────────────────── */
+.mob-bnav {
+  display: none;
+}
+@media (max-width: 767px) {
+  .mob-bnav {
+    display: flex;
+    align-items: stretch;
+    justify-content: space-around;
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    z-index: 950;
+    background: rgba(10, 9, 7, 0.97);
+    backdrop-filter: blur(16px) saturate(1.4);
+    -webkit-backdrop-filter: blur(16px) saturate(1.4);
+    border-top: 1px solid rgba(196, 136, 42, 0.18);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.35);
+  }
+
+  .mob-bnav__item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.22rem;
+    flex: 1;
+    padding: 0.6rem 0.25rem;
+    color: rgba(255, 255, 255, 0.4);
+    font-size: 0.6rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: none;
+    background: none;
+    cursor: pointer;
+    transition: color 0.18s ease;
+    position: relative;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .mob-bnav__item--active {
+    color: #c4882a;
+  }
+
+  .mob-bnav__item--active svg {
+    filter: drop-shadow(0 0 6px rgba(196, 136, 42, 0.5));
+  }
+
+  .mob-bnav__item:active {
+    color: #c4882a;
+    transform: scale(0.92);
+  }
+
+  .mob-bnav__badge-wrap {
+    position: relative;
+    display: inline-flex;
+  }
+
+  .mob-bnav__badge {
+    position: absolute;
+    top: -5px;
+    right: -7px;
+    background: #c4882a;
+    color: #fff;
+    font-size: 0.58rem;
+    font-weight: 700;
+    min-width: 15px;
+    height: 15px;
+    border-radius: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 3px;
+    line-height: 1;
+  }
+
+  /* Push WhatsApp and Call FABs above the bottom nav */
+  .wa-fab {
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 4.5rem);
+  }
+  .call-fab {
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 8rem);
+  }
+
+  /* Extra page padding so content isn't hidden behind the nav */
+  body {
+    padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 64px);
+  }
+}

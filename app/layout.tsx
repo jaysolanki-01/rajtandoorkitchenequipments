@@ -12,6 +12,7 @@ import { CallNowFAB } from '../src/components/CallNowFAB';
 import { SearchOverlay } from '../src/components/search/SearchOverlay';
 import { CookieConsent } from '../src/components/CookieConsent';
 import { ScrollToTop } from '../src/components/ScrollToTop';
+import { MobileBottomNav } from '../src/components/layout/MobileBottomNav';
 
 export const viewport: Viewport = {
   width: 'device-width',
@@ -49,6 +50,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           {!isAdmin && <CallNowFAB />}
           {!isAdmin && <WhatsAppFAB />}
           {!isAdmin && <CookieConsent />}
+          {!isAdmin && <MobileBottomNav />}
         </Providers>
       </body>
     </html>
