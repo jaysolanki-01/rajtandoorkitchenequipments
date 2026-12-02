@@ -226,10 +226,6 @@ export function B2BPage() {
 
           </div>
 
-          {/* Scroll cue */}
-          <div className="b2b-scroll-cue" aria-hidden="true">
-            <span />
-          </div>
         </section>
 
         {/* ── MARQUEE ──────────────────────────────────────── */}
@@ -656,24 +652,6 @@ const B2B_CSS = `
   letter-spacing: 0.04em; text-transform: uppercase; line-height: 1.3;
 }
 
-/* Scroll cue */
-.b2b-scroll-cue {
-  position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
-  width: 28px; height: 48px;
-  border: 2px solid rgba(195,162,104,0.2);
-  border-radius: 20px; z-index: 1;
-}
-.b2b-scroll-cue span {
-  display: block; width: 4px; height: 10px;
-  background: var(--b2b-gold); border-radius: 2px;
-  margin: 7px auto;
-  animation: b2b-scroll 2s ease infinite;
-}
-@keyframes b2b-scroll {
-  0%   { transform: translateY(0); opacity: 1; }
-  80%  { transform: translateY(16px); opacity: 0; }
-  100% { transform: translateY(0); opacity: 0; }
-}
 
 /* ── TICKER ── */
 .b2b-ticker {
