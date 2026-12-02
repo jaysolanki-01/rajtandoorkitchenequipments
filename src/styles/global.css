@@ -2533,7 +2533,7 @@ a, [role="button"] { touch-action: manipulation; }
 .pdp3__related-track { display: flex; gap: 1.25rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: thin; padding-bottom: 0.5rem; list-style: none; margin: 0; padding-left: 0; }
 .pdp3__related-item { flex: 0 0 260px; scroll-snap-align: start; }
 /* Related product images always show full product — no cropping */
-.pdp3__related-item .pc__img { object-fit: contain; padding: 0.5rem; }
+.pdp3__related-item .pc__img { object-fit: cover; padding: 0; }
 .pdp3__related-item .pc__img-wrap { background: #f4f4f4; }
 
 /* Mobile sticky bar */
