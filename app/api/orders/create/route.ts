@@ -3,13 +3,6 @@ import { createServerClient } from '@supabase/ssr';
 import { cookies } from 'next/headers';
 import { NextRequest } from 'next/server';
 
-function serviceClient() {
-  return createClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.SUPABASE_SERVICE_ROLE_KEY!,
-  );
-}
-
 export async function POST(req: NextRequest) {
   // Verify the caller is authenticated
   const cookieStore = await cookies();
@@ -40,42 +33,27 @@ export async function POST(req: NextRequest) {
     total: number;
     payment_method?: string;
     notes?: string;
-    coupon_code?: string;
-    coupon_discount?: number;
   };
 
-  const orderPayload = {
-    customer_name:  body.customer_name,
-    email:          body.email,
-    phone:          body.phone,
-    address:        body.address,
-    items:          body.items,
-    subtotal:       body.subtotal,
-    shipping:       body.shipping,
-    total:          body.total,
-    payment_method: body.payment_method ?? null,
-    notes:          body.notes ?? null,
-    user_id:        user.id,
-  };
+  // Use SECURITY DEFINER function — bypasses RLS regardless of client key
+  const { data: orderNumber, error: insertErr } = await userClient
+    .rpc('create_order', {
+      p_customer_name:  body.customer_name,
+      p_email:          body.email,
+      p_phone:          body.phone,
+      p_address:        body.address,
+      p_items:          body.items,
+      p_subtotal:       body.subtotal,
+      p_shipping:       body.shipping,
+      p_total:          body.total,
+      p_payment_method: body.payment_method ?? null,
+      p_notes:          body.notes ?? null,
+      p_user_id:        user.id,
+    });
 
-  // Try service-role client first (bypasses RLS); fall back to authenticated
-  // user client which satisfies the orders_insert_own RLS policy.
-  const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
-  const sb = serviceKey
-    ? serviceClient()
-    : userClient;
-
-  const { data: order, error: insertErr } = await sb
-    .from('orders')
-    .insert(orderPayload)
-    .select('order_number')
-    .single();
-
-  if (insertErr || !order) {
+  if (insertErr || !orderNumber) {
     return Response.json({ error: insertErr?.message ?? 'Failed to create order.' }, { status: 500 });
   }
-
-  const orderNumber = (order as { order_number: string }).order_number;
 
   // Auto-update inventory: mark ordered products as out of stock (best-effort)
   const productIds = body.items
@@ -83,7 +61,10 @@ export async function POST(req: NextRequest) {
     .filter((id): id is string => typeof id === 'string' && id.length > 0);
 
   if (productIds.length > 0) {
-    const adminSb = serviceKey ? serviceClient() : userClient;
+    const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+    const adminSb = serviceKey
+      ? createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, serviceKey)
+      : userClient;
     await adminSb
       .from('products')
       .update({ in_stock: false })
