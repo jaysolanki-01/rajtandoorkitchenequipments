@@ -46,10 +46,22 @@ export async function POST(req: NextRequest) {
 
   const sb = serviceClient();
 
-  // Insert the order
+  // Insert the order — only include columns that exist in the schema
   const { data: order, error: insertErr } = await sb
     .from('orders')
-    .insert({ ...body, user_id: user.id })
+    .insert({
+      customer_name:  body.customer_name,
+      email:          body.email,
+      phone:          body.phone,
+      address:        body.address,
+      items:          body.items,
+      subtotal:       body.subtotal,
+      shipping:       body.shipping,
+      total:          body.total,
+      payment_method: body.payment_method ?? null,
+      notes:          body.notes ?? null,
+      user_id:        user.id,
+    })
     .select('order_number')
     .single();
 
