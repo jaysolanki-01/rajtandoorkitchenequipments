@@ -2638,16 +2638,20 @@ a, [role="button"] { touch-action: manipulation; }
 @media (max-width: 900px) {
   .sf__strip-item { padding: 0.65rem 1rem 0.65rem 0; }
 }
-/* mobile: stack vertically, fix flex-basis height bug */
+/* mobile: 2-col grid — Phone+Email on row 1, Address spans row 2 */
 @media (max-width: 560px) {
-  .sf__strip-inner { flex-direction: column; }
+  .sf__strip-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
   .sf__strip-item {
-    flex: 0 0 auto;
+    flex: initial;
     border-right: none;
     border-bottom: 1px solid rgba(195,162,104,.12);
-    padding: 0.75rem 0;
+    padding: 0.75rem 0.5rem;
   }
   .sf__strip-item:last-child { border-bottom: none; }
+  .sf__strip-item--addr {
+    grid-column: 1 / -1;
+    border-top: 1px solid rgba(195,162,104,.12);
+  }
 }
 @media (max-width: 480px) {
   .sf__col-toggle { display: flex; }
@@ -3620,8 +3624,9 @@ a.od-item__name:hover { color: var(--rt-gold); text-decoration: underline; }
 }
 .acct-profile-meta { display: flex; flex-direction: column; gap: 0.3rem; margin-bottom: 0.5rem; }
 .acct-profile-meta__item {
-  display: inline-flex; align-items: center; gap: 0.45rem;
+  display: flex; align-items: center; gap: 0.45rem;
   font-size: 0.82rem; color: var(--rt-text2);
+  min-width: 0; overflow-wrap: anywhere; word-break: break-all;
 }
 .acct-profile-edit-btn { font-size: 0.8rem !important; }
 
@@ -4334,7 +4339,7 @@ a.od-item__name:hover { color: var(--rt-gold); text-decoration: underline; }
 @media (max-width: 400px) {
   .acct-stats-row { grid-template-columns: 1fr; }
   .acct-actions-grid { grid-template-columns: 1fr; }
-  .acct-policy-links__grid { grid-template-columns: 1fr; }
+  .acct-policy-links__grid { grid-template-columns: repeat(2, 1fr); }
   .acct-banner { padding-top: calc(var(--header-h) + var(--ann-h, 0px) + 1rem); padding-bottom: 1.25rem; }
 }
 
