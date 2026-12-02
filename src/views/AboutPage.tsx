@@ -501,39 +501,42 @@ export function AboutPage() {
           <div className="container ab-story__inner">
             <Reveal className="ab-story__text">
               <span className="ab-label">Our Story · Est. 2021</span>
-              <h2 id="story-h2" className="ab-h2">Where Tradition Meets<br />Commercial Excellence</h2>
+              <h2 id="story-h2" className="ab-h2">Where Tradition Meets<br /><span className="ab-story__gold">Commercial Excellence</span></h2>
               <p className="ab-story__para">
-                <strong>Raj Tandoor &amp; Kitchen Equipment</strong> was founded in 2021 in Ahmedabad, Gujarat,
-                with a simple conviction: commercial kitchens deserve equipment built for the relentless pace
-                of professional cooking. We set out to manufacture tandoors and kitchen equipment that marry
+                Founded in 2021 in Ahmedabad, Gujarat, we set out to build tandoors and kitchen equipment that marry
                 centuries-old clay-fired techniques with the durability demanded by modern food-service operations.
               </p>
               <p className="ab-story__para">
-                From our manufacturing base in Ahmedabad, Raj Tandoor stainless-steel tandoors and commercial kitchen
-                equipment now serve restaurants, hotels, dhabas, and catering businesses right across India — trusted
-                for consistent performance, hygienic construction, and low-maintenance operation.
+                Today, 600+ commercial kitchens across India — from restaurants and hotels to cloud kitchens and
+                catering businesses — trust Raj Tandoor for consistent performance and low-maintenance reliability.
               </p>
               <div className="ab-story__highlights">
-                <div className="ab-story__hl">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                  Clay-lined chamber for authentic results
-                </div>
-                <div className="ab-story__hl">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                  Stainless-steel outer shell for hygiene &amp; longevity
-                </div>
-                <div className="ab-story__hl">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                  Built for the rigours of commercial kitchens
-                </div>
-                <div className="ab-story__hl">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                  Pan-India delivery for all order sizes
-                </div>
+                {([
+                  { icon: 'M12 2c0 0-5 4.5-5 9a5 5 0 0 0 10 0c0-4.5-5-9-5-9z', title: 'Clay-Lined Chamber', desc: 'Authentic results with every cook' },
+                  { icon: 'M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z', title: 'Stainless-Steel Shell', desc: 'Hygienic, durable, long-lasting' },
+                  { icon: 'M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z', title: 'Commercial Grade', desc: 'Built for professional kitchen demands' },
+                  { icon: 'M5 17H3a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v3M9 17h8m4 0h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62l-3.48-4.35A1 1 0 0 0 19.52 8H15M9 17a2 2 0 1 0 4 0 2 2 0 0 0-4 0M19 17a2 2 0 1 0 4 0 2 2 0 0 0-4 0', title: 'Pan-India Delivery', desc: 'Direct to your kitchen, anywhere' },
+                ] as { icon: string; title: string; desc: string }[]).map((f, i) => (
+                  <div key={i} className="ab-story__hl">
+                    <div className="ab-story__hl-icon" aria-hidden="true">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+                        <path d={f.icon} />
+                      </svg>
+                    </div>
+                    <div>
+                      <strong className="ab-story__hl-title">{f.title}</strong>
+                      <p className="ab-story__hl-desc">{f.desc}</p>
+                    </div>
+                  </div>
+                ))}
               </div>
             </Reveal>
             <Reveal delay={120} className="ab-story__visual">
               <div className="ab-story__img-wrap">
+                <div className="ab-story__img-stat" aria-hidden="true">
+                  <span className="ab-story__img-stat-num">600+</span>
+                  <span className="ab-story__img-stat-label">Kitchens Served</span>
+                </div>
                 <img src="/images/raj-tandoor-product.webp" alt="Raj Tandoor stainless steel commercial tandoor" className="ab-story__img" width={560} height={560} loading="lazy" />
                 <div className="ab-story__img-badge">
                   <span aria-hidden="true">
