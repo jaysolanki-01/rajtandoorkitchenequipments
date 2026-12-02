@@ -49,7 +49,7 @@ export function CategoryShowcase() {
     }
 
     const updateHeight = () => {
-      const shift = Math.max(0, track.scrollWidth - window.innerWidth + 128);
+      const shift = Math.max(0, track.scrollWidth - window.innerWidth);
       section.style.height = `calc(100vh + ${shift}px)`;
     };
 
@@ -58,7 +58,7 @@ export function CategoryShowcase() {
       const scrollRange = section.offsetHeight - window.innerHeight;
       if (scrollRange <= 0) return;
       const progress = Math.max(0, Math.min(1, -rect.top / scrollRange));
-      const shift = track.scrollWidth - window.innerWidth + 128;
+      const shift = track.scrollWidth - window.innerWidth;
       track.style.transform = `translateX(${-progress * Math.max(0, shift)}px)`;
     };
 
