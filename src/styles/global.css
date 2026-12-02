@@ -2673,8 +2673,31 @@ a, [role="button"] { touch-action: manipulation; }
   .sf__col-heading { display: none; }
   .sf__links { display: none; max-height: 0; overflow: hidden; transition: max-height 0.3s var(--ease); }
   .sf__links--open { display: flex; max-height: 500px; }
-  .sf__bottom-inner { flex-direction: column; align-items: center; text-align: center; gap: 0.6rem; }
-  .sf__legal { justify-content: center; }
+
+  /* Bottom bar — stack vertically, everything centered */
+  .sf__bottom { padding-bottom: 5.5rem; } /* clear floating FABs */
+  .sf__bottom-inner { flex-direction: column; align-items: center; gap: 0.75rem; }
+
+  /* Copyright + Built by — stack vertically, centered */
+  .sf__copy {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 0.25rem;
+  }
+  .sf__built { display: block; }
+
+  /* Legal links — 2×2 grid for clean symmetry */
+  .sf__legal {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem 1.5rem;
+    justify-items: center;
+    text-align: center;
+    width: 100%;
+    max-width: 280px;
+  }
+  .sf__legal a { font-size: 0.78rem; white-space: nowrap; }
 }
 
 /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
