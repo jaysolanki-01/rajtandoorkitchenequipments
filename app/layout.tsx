@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { headers } from 'next/headers';
 import { seo } from '../src/config/site';
 import '../src/styles/global.css';
@@ -12,6 +12,11 @@ import { CallNowFAB } from '../src/components/CallNowFAB';
 import { SearchOverlay } from '../src/components/search/SearchOverlay';
 import { CookieConsent } from '../src/components/CookieConsent';
 import { ScrollToTop } from '../src/components/ScrollToTop';
+
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+};
 
 export const metadata: Metadata = {
   title: seo.title,
