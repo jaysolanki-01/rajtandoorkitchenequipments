@@ -447,7 +447,6 @@ export function AboutPage() {
           <div className="ab-hero__inner container">
             {/* Badge */}
             <div className="ab-hero__badge">
-              <span className="ab-hero__badge-ring" aria-hidden="true" />
               <span className="ab-hero__badge-dot" />
               Raj Tandoor &amp; Kitchen Equipment · Est. 2021
             </div>

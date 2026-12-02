@@ -5696,14 +5696,6 @@ body.is-checkout .sf { display: none !important; }
   animation: ab-fade-down 0.7s var(--ease) both;
   backdrop-filter: blur(8px);
 }
-/* Spinning ring behind badge */
-.ab-hero__badge-ring {
-  position: absolute; inset: -4px;
-  border-radius: 100px;
-  border: 1.5px dashed rgba(195,162,104,.35);
-  animation: ab-ring-spin 8s linear infinite;
-  pointer-events: none;
-}
 .ab-hero__badge-dot {
   width: 7px; height: 7px;
   border-radius: 50%;
