@@ -1024,7 +1024,7 @@ a, [role="button"] { touch-action: manipulation; }
 }
 .cshow__header-left { flex: 1; }
 .cshow .section-title  { color: var(--rt-charcoal); margin-bottom: 0.5rem; }
-.cshow .section-subtitle { color: var(--rt-text2, #666); margin-bottom: 0; }
+.cshow .section-subtitle { color: var(--rt-text2, #666); margin-bottom: 0; margin-left: 0; margin-right: 0; }
 .cshow .eyebrow { color: var(--rt-gold); }
 
 .cshow__viewall-btn {
