@@ -77,7 +77,7 @@ export function CategoryShowcase() {
             <span className="eyebrow">What We Offer</span>
             <h2 id="cshow-heading" className="section-title">Browse All Categories</h2>
             <p className="section-subtitle">
-              From authentic clay tandoors to full commercial kitchen setups — all made in Ahmedabad.
+              From authentic clay tandoors to full commercial kitchen setups, all made in Ahmedabad.
             </p>
           </div>
           <Link href="/shop" className="cshow__viewall-btn">
