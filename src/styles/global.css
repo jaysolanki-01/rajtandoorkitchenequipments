@@ -3704,7 +3704,11 @@ a.od-item__name:hover { color: var(--rt-gold); text-decoration: underline; }
 .acct-profile-meta__item {
   display: flex; align-items: center; gap: 0.45rem;
   font-size: 0.82rem; color: var(--rt-text2);
-  min-width: 0; overflow-wrap: anywhere; word-break: break-all;
+  min-width: 0;
+}
+.acct-profile-meta__item svg { flex-shrink: 0; }
+.acct-profile-meta__text {
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0;
 }
 .acct-profile-edit-btn { font-size: 0.8rem !important; }
 
