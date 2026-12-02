@@ -41,35 +41,9 @@ export function CategoryShowcase() {
     const track = trackRef.current;
     if (!section || !track) return;
 
-    if (window.innerWidth < 768) {
-      // Ensure no stale desktop transform blocks native touch scroll
-      track.style.transform = '';
-      section.style.height = '';
-      return;
-    }
-
-    const updateHeight = () => {
-      const shift = Math.max(0, track.scrollWidth - window.innerWidth);
-      section.style.height = `calc(100vh + ${shift}px)`;
-    };
-
-    const onScroll = () => {
-      const rect = section.getBoundingClientRect();
-      const scrollRange = section.offsetHeight - window.innerHeight;
-      if (scrollRange <= 0) return;
-      const progress = Math.max(0, Math.min(1, -rect.top / scrollRange));
-      const shift = track.scrollWidth - window.innerWidth;
-      track.style.transform = `translateX(${-progress * Math.max(0, shift)}px)`;
-    };
-
-    updateHeight();
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', updateHeight);
-    return () => {
-      window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', updateHeight);
-    };
+    // No scroll-linked animation — all cards shown in wrap grid on desktop
+    track.style.transform = '';
+    section.style.height = '';
   }, []);
 
   return (
