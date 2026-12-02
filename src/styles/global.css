@@ -1142,14 +1142,16 @@ a, [role="button"] { touch-action: manipulation; }
   .cshow {
     padding: 3.5rem 0 2rem;
   }
-  /* Scroll wrapper becomes the native-scroll container on mobile */
+  /* Scroll wrapper — native horizontal scroll, snaps card by card */
   .cshow__scroll-wrap {
     overflow-x: scroll;
     overflow-y: hidden;
     -webkit-overflow-scrolling: touch;
     scroll-snap-type: x mandatory;
+    scroll-padding-left: 1.25rem;
     scrollbar-width: none;
     touch-action: pan-x;
+    padding-left: 1.25rem;
   }
   .cshow__scroll-wrap::-webkit-scrollbar { display: none; }
   /* Track: single row, no wrap on mobile */
@@ -1157,8 +1159,14 @@ a, [role="button"] { touch-action: manipulation; }
     flex-wrap: nowrap;
     justify-content: flex-start;
     padding-bottom: 1rem;
+    padding-right: 1.25rem;
   }
-  .cshow__card { scroll-snap-align: start; width: 144px; flex-shrink: 0; }
+  .cshow__card {
+    scroll-snap-align: start;
+    width: 144px;
+    flex-shrink: 0;
+    touch-action: manipulation;
+  }
   .cshow__arch { width: 144px; height: 190px; border-radius: 72px 72px 0 0; }
   .cshow__header { flex-direction: column; align-items: flex-start; gap: 1rem; }
 }
@@ -1166,6 +1174,13 @@ a, [role="button"] { touch-action: manipulation; }
   .cshow__card { width: 128px; }
   .cshow__arch { width: 128px; height: 170px; border-radius: 64px 64px 0 0; }
   .cshow__name { font-size: 0.88rem; }
+}
+
+/* Touch devices: disable hover states so single tap navigates directly */
+@media (hover: none) and (pointer: coarse) {
+  .cshow__card:hover .cshow__arch { transform: none; box-shadow: none; }
+  .cshow__card:hover .cshow__img { transform: none; }
+  .cshow__card:hover .cshow__viewlink { gap: 0.25rem; }
 }
 
 
