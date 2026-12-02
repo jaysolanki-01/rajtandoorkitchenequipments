@@ -537,7 +537,7 @@ export function AboutPage() {
                   <span className="ab-story__img-stat-num">600+</span>
                   <span className="ab-story__img-stat-label">Kitchens Served</span>
                 </div>
-                <img src="/images/raj-tandoor-product.webp" alt="Raj Tandoor stainless steel commercial tandoor" className="ab-story__img" width={560} height={560} loading="lazy" />
+                <img src="/images/raj-tandoor-story.webp" alt="Raj Tandoor stainless steel commercial tandoor with wheels" className="ab-story__img" width={560} height={560} loading="lazy" />
                 <div className="ab-story__img-badge">
                   <span aria-hidden="true">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" width="18" height="18">
