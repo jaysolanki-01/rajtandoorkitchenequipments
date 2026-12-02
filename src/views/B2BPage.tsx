@@ -790,13 +790,12 @@ const B2B_CSS = `
 .b2b-step {
   position: relative;
   padding: 2.5rem 2rem 2.5rem 0;
+  border-top: 2px solid rgba(196,136,42,0.35);
 }
 .b2b-step:not(:first-child) { padding-left: 2rem; }
 
 .b2b-step__connector {
-  position: absolute; top: 3rem; right: 0;
-  width: 100%; height: 2px;
-  background: linear-gradient(90deg, rgba(196,136,42,0.6), rgba(196,136,42,0.1));
+  display: none;
   pointer-events: none;
 }
 
