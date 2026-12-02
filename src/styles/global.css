@@ -1344,9 +1344,9 @@ a, [role="button"] { touch-action: manipulation; }
     gap: 0.65rem;
   }
 
-  /* Card: vertical portrait, white background */
+  /* Card: fixed aspect-ratio portrait — all cards same size in every row */
   .pc {
-    aspect-ratio: unset;
+    aspect-ratio: 3 / 5;
     height: auto;
     min-height: unset;
     display: flex;
@@ -1435,17 +1435,8 @@ a, [role="button"] { touch-action: manipulation; }
   .pc__name a { color: #1a1a1a; }
   .pc__name a:hover { color: #555; }
 
-  /* Short description — 1 line, gray */
-  .pc__desc {
-    display: -webkit-box;
-    -webkit-line-clamp: 1;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-    font-size: 0.65rem;
-    color: #888;
-    line-height: 1.3;
-    margin: 0 0 0.35rem;
-  }
+  /* Short description — hidden on mobile to keep all cards equal height */
+  .pc__desc { display: none; }
 
   /* Price — original + inline discount pill only; sale price moved to actions row */
   .pc__price {
