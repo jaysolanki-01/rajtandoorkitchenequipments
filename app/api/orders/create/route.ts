@@ -44,24 +44,30 @@ export async function POST(req: NextRequest) {
     coupon_discount?: number;
   };
 
-  const sb = serviceClient();
+  const orderPayload = {
+    customer_name:  body.customer_name,
+    email:          body.email,
+    phone:          body.phone,
+    address:        body.address,
+    items:          body.items,
+    subtotal:       body.subtotal,
+    shipping:       body.shipping,
+    total:          body.total,
+    payment_method: body.payment_method ?? null,
+    notes:          body.notes ?? null,
+    user_id:        user.id,
+  };
 
-  // Insert the order — only include columns that exist in the schema
+  // Try service-role client first (bypasses RLS); fall back to authenticated
+  // user client which satisfies the orders_insert_own RLS policy.
+  const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  const sb = serviceKey
+    ? serviceClient()
+    : userClient;
+
   const { data: order, error: insertErr } = await sb
     .from('orders')
-    .insert({
-      customer_name:  body.customer_name,
-      email:          body.email,
-      phone:          body.phone,
-      address:        body.address,
-      items:          body.items,
-      subtotal:       body.subtotal,
-      shipping:       body.shipping,
-      total:          body.total,
-      payment_method: body.payment_method ?? null,
-      notes:          body.notes ?? null,
-      user_id:        user.id,
-    })
+    .insert(orderPayload)
     .select('order_number')
     .single();
 
@@ -77,7 +83,8 @@ export async function POST(req: NextRequest) {
     .filter((id): id is string => typeof id === 'string' && id.length > 0);
 
   if (productIds.length > 0) {
-    await sb
+    const adminSb = serviceKey ? serviceClient() : userClient;
+    await adminSb
       .from('products')
       .update({ in_stock: false })
       .in('id', productIds)
