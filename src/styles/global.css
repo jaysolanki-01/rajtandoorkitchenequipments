@@ -66,7 +66,6 @@ html {
 
 body {
   margin: 0;
-  overflow-x: clip; /* 'clip' prevents horizontal overflow without creating a scroll container (avoids breaking GSAP ScrollTrigger in Safari) */
   background: var(--rt-bg);
   color: var(--rt-text);
   font-family: var(--font-body);
@@ -7820,9 +7819,8 @@ body.is-checkout .sf { display: none !important; }
    GLOBAL MOBILE — catch-all fixes for all pages
    ═══════════════════════════════════════════════════════════ */
 
-/* Prevent any element from causing horizontal scroll */
-body { overflow-x: hidden; }
-.page-main { overflow-x: hidden; }
+/* html { overflow-x: clip } above already prevents horizontal scroll at viewport level */
+.page-main { overflow-x: clip; }
 
 /* ── PDP — mobile (≤860px): single column already, fine-tune spacing ── */
 @media (max-width: 860px) {
