@@ -13,7 +13,7 @@ import {
 import { sceneState, storyBus } from './storyStore';
 
 gsap.registerPlugin(ScrollTrigger);
-ScrollTrigger.normalizeScroll(true);
+ScrollTrigger.normalizeScroll({ allowNestedScroll: true });
 
 const flat = (k: CameraKey) => ({
   camX: k.pos[0],
