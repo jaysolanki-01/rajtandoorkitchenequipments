@@ -1331,6 +1331,10 @@ a, [role="button"] { touch-action: manipulation; }
   .pc__actions { max-height: 120px; opacity: 1; }
 }
 
+/* Desktop-only: hide mobile-specific elements */
+.pc__discount-inline { display: none; }
+.pc__actions-price { display: none; }
+
 @media (max-width: 768px) { .product-grid { grid-template-columns: repeat(2, 1fr); gap: 1rem; } }
 
 /* ── Mobile product card — vertical portrait card (reference design) ── */
@@ -1383,42 +1387,11 @@ a, [role="button"] { touch-action: manipulation; }
   }
   .pc:hover .pc__img { transform: none; }
 
-  /* Discount badge — top-left of image, red pill */
-  .pc__discount-badge {
-    top: 0.45rem;
-    left: 0.45rem;
-    right: auto;
-    background: #e53535;
-    color: #fff;
-    font-size: 0.55rem;
-    font-weight: 800;
-    padding: 0.18rem 0.42rem;
-    border-radius: 6px;
-  }
+  /* Discount badge — hidden on mobile (shown inline in price row instead) */
+  .pc__discount-badge { display: none; }
 
-  /* Category chip — mint pill, bottom-left of image */
-  .pc__cat {
-    position: absolute;
-    bottom: 0.5rem;
-    left: 0.5rem;
-    opacity: 1;
-    transform: none;
-    font-size: 0.5rem;
-    font-weight: 800;
-    letter-spacing: 0.07em;
-    color: #1a6b4a;
-    background: #d4f5e6;
-    border: 1px solid #a8e6c8;
-    padding: 0.18rem 0.5rem;
-    border-radius: 999px;
-    text-transform: uppercase;
-    max-width: calc(100% - 1rem);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    margin-bottom: 0;
-    z-index: 3;
-  }
+  /* Category chip — hidden on mobile */
+  .pc__cat { display: none; }
 
   /* Wishlist — top-right of image */
   .pc__wishlist {
@@ -1474,16 +1447,16 @@ a, [role="button"] { touch-action: manipulation; }
     margin: 0 0 0.35rem;
   }
 
-  /* Price */
+  /* Price — original + inline discount pill only; sale price moved to actions row */
   .pc__price {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     gap: 0.1rem;
-    margin-bottom: 0.5rem;
+    margin-bottom: 0.4rem;
     transition: none;
   }
-  .pc:hover .pc__price { margin-bottom: 0.5rem; }
+  .pc:hover .pc__price { margin-bottom: 0.4rem; }
   .pc__price-row {
     display: flex;
     align-items: center;
@@ -1495,12 +1468,8 @@ a, [role="button"] { touch-action: manipulation; }
     color: #aaa;
     text-decoration: line-through;
   }
-  .pc__price-val {
-    font-size: 0.95rem;
-    font-weight: 800;
-    color: #1a1a1a;
-    letter-spacing: -0.02em;
-  }
+  /* Sale price hidden here — shown in actions row instead */
+  .pc__price-val { display: none; }
   .pc__price-save { display: none; }
   .pc__price-enquiry {
     font-size: 0.72rem;
@@ -1508,24 +1477,47 @@ a, [role="button"] { touch-action: manipulation; }
     color: var(--rt-gold);
   }
 
-  /* Actions — row, Add button right-aligned as dark pill */
+  /* Inline discount pill next to old price — brand red */
+  .pc__discount-inline {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.14rem 0.38rem;
+    border-radius: 5px;
+    background: #fef2f2;
+    color: #c0392b;
+    border: 1px solid #fca5a5;
+    font-size: 0.58rem;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+  }
+
+  /* Actions — sale price on left, Add button on right */
   .pc__actions {
     max-height: none;
     opacity: 1;
     display: flex;
     flex-direction: row;
     align-items: center;
-    justify-content: flex-end;
+    justify-content: space-between;
     gap: 0.4rem;
     overflow: visible;
     margin-top: auto;
   }
   .pc:hover .pc__actions { max-height: none; }
 
+  /* Sale price in actions row — bold dark */
+  .pc__actions-price {
+    font-size: 1rem;
+    font-weight: 800;
+    color: #1a1a1a;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+  }
+
   .pc__btn-add {
     width: auto;
-    padding: 0.45rem 0.75rem;
-    font-size: 0.68rem;
+    padding: 0.45rem 0.85rem;
+    font-size: 0.7rem;
     min-height: 34px;
     border-radius: 999px;
     font-weight: 700;
@@ -1533,6 +1525,7 @@ a, [role="button"] { touch-action: manipulation; }
     background: #1a1a1a;
     color: #fff;
     white-space: nowrap;
+    flex-shrink: 0;
   }
   .pc__btn-add:hover { background: #333; transform: none; }
   .pc__btn-add svg { display: inline-block; width: 11px; height: 11px; }

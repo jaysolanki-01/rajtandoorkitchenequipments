@@ -92,6 +92,10 @@ export function ProductCard({ product }: ProductCardProps) {
                 {originalPrice != null && (
                   <span className="pc__price-orig">₹{originalPrice.toLocaleString('en-IN')}</span>
                 )}
+                {/* Inline discount pill — mobile only; desktop uses absolute badge */}
+                {!product.isDemo && discountPct != null && (
+                  <span className="pc__discount-inline">−{discountPct}%</span>
+                )}
                 <span className="pc__price-val">₹{product.price.toLocaleString('en-IN')}</span>
               </div>
               {savedAmount != null && (
@@ -106,16 +110,20 @@ export function ProductCard({ product }: ProductCardProps) {
         <div className="pc__actions">
           {!product.isDemo ? (
             product.price !== null ? (
-              <button
-                type="button"
-                className="pc__btn-add"
-                onClick={() => { addItem(product); openCart(); }}
-              >
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/>
-                </svg>
-                Add to Cart
-              </button>
+              <>
+                {/* Sale price shown left of Add button on mobile */}
+                <span className="pc__actions-price">₹{product.price.toLocaleString('en-IN')}</span>
+                <button
+                  type="button"
+                  className="pc__btn-add"
+                  onClick={() => { addItem(product); openCart(); }}
+                >
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/>
+                  </svg>
+                  Add
+                </button>
+              </>
             ) : (
               <Link href="/contact?type=quote" className="pc__btn-add">
                 Request a Quote
