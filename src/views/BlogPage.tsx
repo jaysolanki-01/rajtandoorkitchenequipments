@@ -237,6 +237,8 @@ export function BlogPage() {
         .blg-hero {
           position: relative; overflow: hidden;
           background: var(--rt-charcoal);
+          margin-top: calc(-1 * (var(--header-h, 70px) + var(--ann-h, 40px)));
+          padding-top: calc(var(--header-h, 70px) + var(--ann-h, 40px));
         }
         .blg-hero__bg { position: absolute; inset: 0; pointer-events: none; }
         .blg-hero__glow {
