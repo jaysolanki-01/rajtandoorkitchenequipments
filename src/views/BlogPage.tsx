@@ -224,7 +224,7 @@ export function BlogPage() {
               </div>
               <div className="blg-cta__actions">
                 <Link href="/contact?type=quote" className="btn btn--gold">Request a Quote</Link>
-                <Link href="/contact" className="btn btn--outline">Talk to Us</Link>
+                <Link href="/contact" className="btn btn--outline" style={{ color: 'rgba(255,255,255,0.85)', borderColor: 'rgba(255,255,255,0.3)' }}>Talk to Us</Link>
               </div>
             </div>
           </div>
