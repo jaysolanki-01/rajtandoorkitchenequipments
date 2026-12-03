@@ -1184,6 +1184,32 @@ a, [role="button"] { touch-action: manipulation; }
   .cshow__card:hover .cshow__viewlink { gap: 0.25rem; }
 }
 
+/* ── Desktop: scroll-linked horizontal animation ── */
+@media (min-width: 769px) {
+  .cshow {
+    padding: 0;
+    /* height set by JS: 100vh + horizontal overflow of track */
+  }
+  .cshow__sticky {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 4rem 0 3rem;
+  }
+  .cshow__scroll-wrap {
+    overflow: visible;
+    scrollbar-width: none;
+  }
+  .cshow__scroll-wrap::-webkit-scrollbar { display: none; }
+  .cshow__track {
+    will-change: transform;
+  }
+}
+
 
 
 

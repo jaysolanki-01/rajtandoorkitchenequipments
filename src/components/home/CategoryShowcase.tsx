@@ -38,12 +38,54 @@ export function CategoryShowcase() {
 
   useEffect(() => {
     const section = sectionRef.current;
-    const track = trackRef.current;
-    if (!section || !track) return;
+    const wrap = trackRef.current; // cshow__scroll-wrap
+    if (!section || !wrap) return;
 
-    // No scroll-linked animation — all cards shown in wrap grid on desktop
-    track.style.transform = '';
-    section.style.height = '';
+    const track = wrap.firstElementChild as HTMLElement | null; // cshow__track
+    if (!track) return;
+
+    const MOBILE_BP = 768;
+    let rafId: number;
+
+    function computeLayout() {
+      if (window.innerWidth <= MOBILE_BP) {
+        section.style.height = '';
+        track!.style.transform = '';
+        return;
+      }
+      const extraX = Math.max(0, track!.scrollWidth - window.innerWidth + 120);
+      section.style.height = `${window.innerHeight + extraX}px`;
+    }
+
+    function onScroll() {
+      if (window.innerWidth <= MOBILE_BP) return;
+      cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(() => {
+        const rect = section.getBoundingClientRect();
+        if (rect.top >= 0) {
+          track!.style.transform = 'translateX(0px)';
+          return;
+        }
+        const maxScroll = section.offsetHeight - window.innerHeight;
+        if (maxScroll <= 0) return;
+        const scrolled = Math.min(-rect.top, maxScroll);
+        const extraX = Math.max(0, track!.scrollWidth - window.innerWidth + 120);
+        const tx = -(scrolled / maxScroll) * extraX;
+        track!.style.transform = `translateX(${tx}px)`;
+      });
+    }
+
+    computeLayout();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', computeLayout);
+
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', computeLayout);
+      cancelAnimationFrame(rafId);
+      section.style.height = '';
+      if (track) track.style.transform = '';
+    };
   }, []);
 
   return (
