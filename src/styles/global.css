@@ -1295,20 +1295,18 @@ a, [role="button"] { touch-action: manipulation; }
   display: flex; flex-direction: column;
 }
 
-/* Category chip — fades in on hover */
+/* Category chip — always visible */
 .pc__cat {
   display: inline-block;
-  font-size: 0.57rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+  font-size: 0.65rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
   color: var(--rt-gold);
-  opacity: 0; transform: translateY(8px);
-  transition: opacity 0.22s ease, transform 0.22s ease;
-  margin-bottom: 0.3rem;
+  opacity: 1; transform: translateY(0);
+  margin-bottom: 0.35rem;
 }
-.pc:hover .pc__cat { opacity: 1; transform: translateY(0); }
 
 /* Name */
 .pc__name {
-  font-size: 0.95rem; font-weight: 700; color: #fff;
+  font-size: 1.05rem; font-weight: 700; color: #fff;
   line-height: 1.3; margin: 0 0 0.3rem; letter-spacing: -0.01em;
   display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
 }
@@ -1324,7 +1322,7 @@ a, [role="button"] { touch-action: manipulation; }
 }
 .pc:hover .pc__price { margin-bottom: 0.9rem; }
 .pc__price-row { display: flex; align-items: baseline; gap: 0.4rem; }
-.pc__price-orig { font-size: 0.72rem; color: rgba(255,255,255,0.4); text-decoration: line-through; }
+.pc__price-orig { font-size: 0.72rem; color: rgba(255,255,255,0.55); text-decoration: line-through; }
 .pc__price-val { font-size: 1.2rem; font-weight: 900; color: #fff; letter-spacing: -0.02em; }
 .pc__price-save { display: none; }
 .pc__price-enquiry { font-size: 0.84rem; font-weight: 600; color: var(--rt-gold); }
