@@ -1046,18 +1046,28 @@ a, [role="button"] { touch-action: manipulation; }
   gap: 0.65rem;
 }
 
-/* Scroll wrapper — desktop: visible; mobile: native overflow scroll */
+/* Scroll wrapper — single horizontal scrolling row on all screen sizes */
 .cshow__scroll-wrap {
-  overflow: visible;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  scroll-snap-type: x mandatory;
+  scroll-padding-left: var(--gutter, 60px);
+  scrollbar-width: thin;
+  scrollbar-color: rgba(196,136,42,0.3) transparent;
+  padding-left: var(--gutter, 60px);
 }
+.cshow__scroll-wrap::-webkit-scrollbar { height: 4px; }
+.cshow__scroll-wrap::-webkit-scrollbar-track { background: transparent; }
+.cshow__scroll-wrap::-webkit-scrollbar-thumb { background: rgba(196,136,42,0.35); border-radius: 4px; }
 
-/* Card track — wraps on desktop to show all categories */
+/* Card track — single nowrap row */
 .cshow__track {
   display: flex;
-  flex-wrap: wrap;
-  gap: 1.5rem 1.1rem;
-  padding: 0 var(--gutter, 60px) 0.5rem;
-  justify-content: center;
+  flex-wrap: nowrap;
+  gap: 1.5rem 1.5rem;
+  padding: 0 var(--gutter, 60px) 1rem 0;
+  justify-content: flex-start;
 }
 
 /* Individual card */
@@ -1142,23 +1152,14 @@ a, [role="button"] { touch-action: manipulation; }
   .cshow {
     padding: 3.5rem 0 2rem;
   }
-  /* Scroll wrapper — native horizontal scroll, snaps card by card */
+  /* Mobile: hide the thin scrollbar, adjust padding */
   .cshow__scroll-wrap {
-    overflow-x: scroll;
-    overflow-y: hidden;
-    -webkit-overflow-scrolling: touch;
-    scroll-snap-type: x mandatory;
-    scroll-padding-left: 1.25rem;
     scrollbar-width: none;
-    touch-action: pan-x;
+    scroll-padding-left: 1.25rem;
     padding-left: 1.25rem;
   }
   .cshow__scroll-wrap::-webkit-scrollbar { display: none; }
-  /* Track: single row, no wrap on mobile */
   .cshow__track {
-    flex-wrap: nowrap;
-    justify-content: flex-start;
-    padding-bottom: 1rem;
     padding-right: 1.25rem;
   }
   .cshow__card {
