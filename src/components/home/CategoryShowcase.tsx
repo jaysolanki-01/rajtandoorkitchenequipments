@@ -72,7 +72,7 @@ export function CategoryShowcase() {
       rafId = requestAnimationFrame(() => {
         const headerH = getHeaderH();
         // how far user has scrolled into the sticky zone
-        const scrolledIn = headerH - section.getBoundingClientRect().top;
+        const scrolledIn = headerH - section!.getBoundingClientRect().top;
         if (scrolledIn <= 0) {
           track!.style.transform = 'translateX(0px)';
           return;
