@@ -55,7 +55,7 @@ export function CategoryShowcase() {
 
     function computeLayout() {
       if (window.innerWidth <= MOBILE_BP) {
-        section.style.height = '';
+        section!.style.height = '';
         track!.style.transform = '';
         return;
       }
@@ -63,7 +63,7 @@ export function CategoryShowcase() {
       const availH = window.innerHeight - headerH;
       // section height = visible area + horizontal overflow = full scroll range
       const extraX = Math.max(0, track!.scrollWidth - window.innerWidth + 120);
-      section.style.height = `${availH + extraX}px`;
+      section!.style.height = `${availH + extraX}px`;
     }
 
     function onScroll() {
@@ -97,7 +97,7 @@ export function CategoryShowcase() {
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', computeLayout);
       cancelAnimationFrame(rafId);
-      section.style.height = '';
+      if (section) section.style.height = '';
       if (track) track.style.transform = '';
     };
   }, []);
