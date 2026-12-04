@@ -38,14 +38,20 @@ export function CategoryShowcase() {
 
   useEffect(() => {
     const section = sectionRef.current;
-    const wrap = trackRef.current; // cshow__scroll-wrap
+    const wrap = trackRef.current;
     if (!section || !wrap) return;
 
-    const track = wrap.firstElementChild as HTMLElement | null; // cshow__track
+    const track = wrap.firstElementChild as HTMLElement | null;
     if (!track) return;
 
     const MOBILE_BP = 768;
     let rafId: number;
+
+    function getHeaderH() {
+      const h = document.querySelector('.sh') as HTMLElement | null;
+      const a = document.querySelector('.ann-bar') as HTMLElement | null;
+      return (h?.offsetHeight ?? 70) + (a?.offsetHeight ?? 0);
+    }
 
     function computeLayout() {
       if (window.innerWidth <= MOBILE_BP) {
@@ -53,31 +59,39 @@ export function CategoryShowcase() {
         track!.style.transform = '';
         return;
       }
+      const headerH = getHeaderH();
+      const availH = window.innerHeight - headerH;
+      // section height = visible area + horizontal overflow = full scroll range
       const extraX = Math.max(0, track!.scrollWidth - window.innerWidth + 120);
-      section.style.height = `${window.innerHeight + extraX}px`;
+      section.style.height = `${availH + extraX}px`;
     }
 
     function onScroll() {
       if (window.innerWidth <= MOBILE_BP) return;
       cancelAnimationFrame(rafId);
       rafId = requestAnimationFrame(() => {
-        const rect = section.getBoundingClientRect();
-        if (rect.top >= 0) {
+        const headerH = getHeaderH();
+        // how far user has scrolled into the sticky zone
+        const scrolledIn = headerH - section.getBoundingClientRect().top;
+        if (scrolledIn <= 0) {
           track!.style.transform = 'translateX(0px)';
           return;
         }
-        const maxScroll = section.offsetHeight - window.innerHeight;
-        if (maxScroll <= 0) return;
-        const scrolled = Math.min(-rect.top, maxScroll);
         const extraX = Math.max(0, track!.scrollWidth - window.innerWidth + 120);
-        const tx = -(scrolled / maxScroll) * extraX;
-        track!.style.transform = `translateX(${tx}px)`;
+        const maxScroll = extraX; // section height = availH + extraX, maxScroll = extraX
+        const progress = Math.min(scrolledIn / maxScroll, 1);
+        track!.style.transform = `translateX(${-progress * extraX}px)`;
       });
     }
 
-    computeLayout();
+    // double rAF ensures CSS is applied and scrollWidth is accurate before measuring
+    requestAnimationFrame(() => requestAnimationFrame(computeLayout));
+
     window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', computeLayout);
+    window.addEventListener('resize', () => {
+      computeLayout();
+      onScroll();
+    });
 
     return () => {
       window.removeEventListener('scroll', onScroll);

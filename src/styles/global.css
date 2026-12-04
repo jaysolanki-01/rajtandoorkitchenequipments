@@ -1188,17 +1188,18 @@ a, [role="button"] { touch-action: manipulation; }
 @media (min-width: 769px) {
   .cshow {
     padding: 0;
-    /* height set by JS: 100vh + horizontal overflow of track */
+    /* height set by JS: (100vh - headerH) + horizontal track overflow */
   }
   .cshow__sticky {
     position: sticky;
-    top: 0;
-    height: 100vh;
+    /* stick just below the fixed header */
+    top: calc(var(--header-h, 70px) + var(--ann-h, 0px));
+    height: calc(100vh - var(--header-h, 70px) - var(--ann-h, 0px));
     overflow: hidden;
     display: flex;
     flex-direction: column;
     justify-content: center;
-    padding: 4rem 0 3rem;
+    padding: 3.5rem 0 2.5rem;
   }
   .cshow__scroll-wrap {
     overflow: visible;
